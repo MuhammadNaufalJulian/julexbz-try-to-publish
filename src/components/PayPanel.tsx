@@ -2,11 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-type Props = { price: number; listPrice: number; siteHref: string; initialVoucher: string };
+type Props = { price: number; listPrice: number; siteHref: string; initialVoucher: string; resumeOrder?: string };
 type View =
   | { kind: 'form' }
   | { kind: 'loading' }
   | { kind: 'qr'; orderId: string; qrUrl: string; amount: number }
+  | { kind: 'wait'; orderId: string }
   | { kind: 'paid'; trialDays?: number }
   | { kind: 'expired' }
   | { kind: 'error'; msg: string };
@@ -14,8 +15,8 @@ type Applied = { code: string; discount: number; final: number; trialDays: numbe
 
 const rp = (n: number) => 'Rp ' + n.toLocaleString('id-ID');
 
-export default function PayPanel({ price, listPrice, siteHref, initialVoucher }: Props) {
-  const [v, setV] = useState<View>({ kind: 'form' });
+export default function PayPanel({ price, listPrice, siteHref, initialVoucher, resumeOrder }: Props) {
+  const [v, setV] = useState<View>(resumeOrder ? { kind: 'wait', orderId: resumeOrder } : { kind: 'form' });
   const [code, setCode] = useState(initialVoucher);
   const [applied, setApplied] = useState<Applied | null>(null);
   const [vmsg, setVmsg] = useState('');
@@ -58,21 +59,25 @@ export default function PayPanel({ price, listPrice, siteHref, initialVoucher }:
     apply(initialVoucher);
   }, [initialVoucher, apply]);
 
-  const create = useCallback(async (voucher: string | null) => {
+  const create = useCallback(async (voucher: string | null, method: 'semua' | 'qris' = 'semua') => {
     setV({ kind: 'loading' });
     try {
-      const res = await fetch('/api/pay/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ voucher }) });
+      const res = await fetch('/api/pay/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ voucher, method }) });
       const d = await res.json().catch(() => ({}));
       if (!res.ok || !d.ok) return setV({ kind: 'error', msg: d.error || 'Gagal membuat kode bayar.' });
       if (d.status === 'paid') return setV({ kind: 'paid', trialDays: d.trialDays });
+      if (d.payUrl) {
+        window.location.href = d.payUrl; // halaman bayar Midtrans; kembali ke /bayar setelah selesai
+        return;
+      }
       setV({ kind: 'qr', orderId: d.orderId, qrUrl: d.qrUrl, amount: d.amount });
     } catch {
       setV({ kind: 'error', msg: 'Tidak ada koneksi. Coba lagi.' });
     }
   }, []);
 
-  // Cek status tiap 4 detik selama kode QR tampil.
-  const orderId = v.kind === 'qr' ? v.orderId : null;
+  // Cek status tiap 4 detik selama kode QR tampil atau setelah kembali dari halaman bayar.
+  const orderId = v.kind === 'qr' || v.kind === 'wait' ? v.orderId : null;
   useEffect(() => {
     if (!orderId) return;
     let stop = false;
@@ -111,6 +116,19 @@ export default function PayPanel({ price, listPrice, siteHref, initialVoucher }:
 
   if (v.kind === 'loading') return <p className="note" aria-live="polite">Menyiapkan pembayaran...</p>;
 
+  if (v.kind === 'wait') {
+    return (
+      <div className="box payqr" role="status">
+        <h2>Mengecek pembayaran...</h2>
+        <p className="note" aria-live="polite">Kalau kamu sudah membayar, halaman ini otomatis berubah dalam beberapa detik. Untuk transfer virtual account, situs terbit setelah bank mengonfirmasi (biasanya beberapa menit). Halaman boleh ditutup, situs tetap terbit otomatis dan bukti bayar dikirim ke emailmu.</p>
+        <div className="cta">
+          <button type="button" className="btn" onClick={() => setV({ kind: 'form' })}>Buat pembayaran baru</button>
+          <a className="btn" href="/dashboard">Ke dashboard</a>
+        </div>
+      </div>
+    );
+  }
+
   if (v.kind === 'qr') {
     return (
       <div className="box payqr">
@@ -131,7 +149,7 @@ export default function PayPanel({ price, listPrice, siteHref, initialVoucher }:
   return (
     <div className="box payform">
       {v.kind === 'error' ? <p role="alert">{v.msg}</p> : null}
-      {v.kind === 'expired' ? <p role="alert">Kode QRIS sudah kedaluwarsa. Buat kode baru untuk melanjutkan.</p> : null}
+      {v.kind === 'expired' ? <p role="alert">Pembayaran sudah kedaluwarsa. Buat pembayaran baru untuk melanjutkan.</p> : null}
       <div className="fld">
         <label htmlFor="voucher">Kode voucher (opsional)</label>
         <div className="linkrow">
@@ -149,9 +167,15 @@ export default function PayPanel({ price, listPrice, siteHref, initialVoucher }:
         <div className="tot"><dt>{trial ? 'Bayar hari ini' : 'Total'}</dt><dd>{rp(total)}</dd></div>
       </dl>
       {trial ? <p className="note">Setelah {trial} hari situs berhenti tampil kecuali kamu melanjutkan dengan {rp(price)} per tahun.</p> : null}
-      <button type="button" className="btn primary lg" disabled={checking || (!!code.trim() && !applied)} onClick={() => create(applied ? applied.code : null)}>
-        {trial ? `Mulai percobaan ${trial} hari` : total === 0 ? 'Terbitkan situs' : 'Lanjut bayar dengan QRIS'}
+      <button type="button" className="btn primary lg" disabled={checking || (!!code.trim() && !applied)} onClick={() => create(applied ? applied.code : null, 'semua')}>
+        {trial ? `Mulai percobaan ${trial} hari` : total === 0 ? 'Terbitkan situs' : 'Lanjut bayar'}
       </button>
+      {!trial && total > 0 ? (
+        <>
+          <p className="note">Pilih GoPay, QRIS, atau transfer virtual account (BNI, BRI, Mandiri, Permata, CIMB, BSI) di halaman berikutnya.</p>
+          <button type="button" className="btn" disabled={checking || (!!code.trim() && !applied)} onClick={() => create(applied ? applied.code : null, 'qris')}>Bayar QRIS langsung di sini</button>
+        </>
+      ) : null}
       {code.trim() && !applied ? <p className="note">Tekan Terapkan dulu, atau kosongkan kode untuk membayar harga penuh.</p> : null}
     </div>
   );

@@ -24,6 +24,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
     cookieCode = null;
   }
   const v = fromUrl ?? cookieCode ?? undefined;
+  // Setelah bayar di halaman Midtrans, pelanggan kembali ke sini dengan ?order_id=... Statusnya tetap dicek ke server, bukan dipercaya dari alamat.
+  const ro = Array.isArray(sp.order_id) ? sp.order_id[0] : sp.order_id;
+  const resume = ro && /^[A-Z0-9-]{8,50}$/.test(ro) ? ro : undefined;
   const session = await auth();
   const user = session?.user;
   if (!user?.id) redirect('/masuk');
@@ -42,7 +45,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
             Situs + Kartu Digital, {PRO.months} bulan, <s className="was">{rupiah(PRO.listAmount)}</s> <strong>{rupiah(PRO.amount)}</strong>. Setelah dibayar, {siteUrl(site.slug).replace(/^https?:\/\//, '')} langsung terbit. Punya voucher atau kode percobaan? Masukkan di bawah.
           </p>
           {midtransConfigured() ? (
-            <PayPanel price={PRO.amount} listPrice={PRO.listAmount} siteHref={siteUrl(site.slug)} initialVoucher={(v ?? '').slice(0, 30)} />
+            <PayPanel price={PRO.amount} listPrice={PRO.listAmount} siteHref={siteUrl(site.slug)} initialVoucher={(v ?? '').slice(0, 30)} resumeOrder={resume} />
           ) : (
             <p className="box" role="alert">Pembayaran belum dikonfigurasi di server (MIDTRANS_SERVER_KEY kosong).</p>
           )}

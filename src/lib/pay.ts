@@ -49,3 +49,13 @@ export function parseAmount(v: unknown): number | null {
   const n = Number(m[1]);
   return n > 0 ? n : null;
 }
+
+// Alamat Snap yang sah (hanya https dan domain midtrans.com). Dipakai juga untuk membedakan alamat bayar dari gambar QR.
+export function isSnapUrl(raw: string): boolean {
+  try {
+    const u = new URL(raw);
+    return u.protocol === 'https:' && (u.hostname === 'midtrans.com' || u.hostname.endsWith('.midtrans.com')) && u.pathname.includes('/snap/');
+  } catch {
+    return false;
+  }
+}

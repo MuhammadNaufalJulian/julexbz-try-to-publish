@@ -3,7 +3,7 @@ import { auth } from '@/auth';
 import { MODE } from '@/lib/config';
 import { getSiteByUserId } from '@/lib/sites';
 import { newOrderId } from '@/lib/pay';
-import { chargeQris, midtransConfigured } from '@/lib/midtrans';
+import { chargeQris, createSnap, isSnapUrl, midtransConfigured } from '@/lib/midtrans';
 import { createOrder, latestPendingOrder, markStatus, setQr, settleOrder, syncOrder } from '@/lib/orders';
 import { quote } from '@/lib/vouchers';
 import { TRIAL } from '@/lib/plans';
@@ -27,7 +27,9 @@ export async function POST(req: Request) {
   const site = await getSiteByUserId(userId);
   if (!site) return fail('Situs belum dibuat.', 404);
 
-  const body = (await req.json().catch(() => ({}))) as { voucher?: unknown };
+  const body = (await req.json().catch(() => ({}))) as { voucher?: unknown; method?: unknown };
+  // 'semua' = halaman bayar Midtrans (GoPay, QRIS, VA bank). 'qris' = kode QRIS langsung di halaman ini.
+  const method = body.method === 'qris' ? 'qris' : 'semua';
 
   const key = `pay:${userId}`;
   if (await isLimited(key, 10, 600)) return fail('Terlalu sering membuat kode bayar. Tunggu beberapa menit.', 429);
@@ -50,7 +52,10 @@ export async function POST(req: Request) {
   if (existing && (existing.voucherCode ?? null) === qt.code) {
     const status = await syncOrder(existing);
     if (status === 'paid') return NextResponse.json({ ok: true, status: 'paid', orderId: existing.id, amount: existing.amount, qrUrl: null });
-    if (status === 'pending') return NextResponse.json({ ok: true, status, orderId: existing.id, amount: existing.amount, qrUrl: existing.qrUrl });
+    const exSnap = !!existing.qrUrl && isSnapUrl(existing.qrUrl);
+    if (status === 'pending' && exSnap === (method === 'semua')) {
+      return NextResponse.json({ ok: true, status, orderId: existing.id, amount: existing.amount, ...(exSnap ? { payUrl: existing.qrUrl } : { qrUrl: existing.qrUrl }) });
+    }
   }
 
   await recordAttempt(key);
@@ -64,12 +69,18 @@ export async function POST(req: Request) {
   }
 
   try {
+    if (method === 'semua') {
+      const origin = (process.env.NEXT_PUBLIC_ROOT_URL || new URL(req.url).origin).replace(/\/$/, '');
+      const { payUrl, token } = await createSnap({ orderId, amount: qt.final, itemName: 'julexbz situs + kartu digital 1 tahun', finishUrl: `${origin}/bayar?selesai=1`, email: session?.user?.email });
+      await setQr(orderId, payUrl, token);
+      return NextResponse.json({ ok: true, status: 'pending', orderId, amount: qt.final, payUrl });
+    }
     const { qrUrl, transactionId } = await chargeQris({ orderId, amount: qt.final, itemName: 'julexbz situs + kartu digital 1 tahun' });
     await setQr(orderId, qrUrl, transactionId);
     return NextResponse.json({ ok: true, status: 'pending', orderId, amount: qt.final, qrUrl });
   } catch (e) {
     console.error('Gagal membuat QRIS', e);
     await markStatus(orderId, 'failed');
-    return fail('Kode QRIS gagal dibuat. Coba lagi sebentar lagi.', 502);
+    return fail('Pembayaran gagal disiapkan. Coba lagi sebentar lagi.', 502);
   }
 }

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mapStatus, newOrderId, notificationSignature, parseAmount, verifySignature } from '../src/lib/pay.ts';
+import { isSnapUrl, mapStatus, newOrderId, notificationSignature, parseAmount, verifySignature } from '../src/lib/pay.ts';
 
 const KEY = 'SB-Mid-server-contoh';
 
@@ -55,4 +55,13 @@ test('parseAmount: nominal bulat dari Midtrans', () => {
   assert.equal(parseAmount(''), null);
   assert.equal(parseAmount(undefined), null);
   assert.equal(parseAmount('299000.00abc'), null);
+});
+
+test('isSnapUrl: hanya alamat Snap https di domain midtrans.com', () => {
+  assert.equal(isSnapUrl('https://app.midtrans.com/snap/v4/redirection/abc'), true);
+  assert.equal(isSnapUrl('https://app.sandbox.midtrans.com/snap/v4/redirection/abc'), true);
+  assert.equal(isSnapUrl('https://api.midtrans.com/v2/qris/abc/qr-code'), false, 'gambar QR bukan Snap');
+  assert.equal(isSnapUrl('http://app.midtrans.com/snap/v4/x'), false);
+  assert.equal(isSnapUrl('https://midtrans.com.evil.com/snap/v4/x'), false);
+  assert.equal(isSnapUrl('bukan url'), false);
 });
