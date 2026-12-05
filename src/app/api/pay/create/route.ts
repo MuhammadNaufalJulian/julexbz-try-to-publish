@@ -79,7 +79,7 @@ export async function POST(req: Request) {
     await setQr(orderId, qrUrl, transactionId);
     return NextResponse.json({ ok: true, status: 'pending', orderId, amount: qt.final, qrUrl });
   } catch (e) {
-    console.error('Gagal membuat QRIS', e);
+    console.error('Gagal menyiapkan pembayaran', e);
     await markStatus(orderId, 'failed');
     return fail('Pembayaran gagal disiapkan. Coba lagi sebentar lagi.', 502);
   }

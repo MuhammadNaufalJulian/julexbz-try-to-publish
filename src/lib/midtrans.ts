@@ -68,26 +68,31 @@ export async function fetchStatus(orderId: string): Promise<{ status: OrderStatu
 // Halaman bayar Midtrans (Snap): pelanggan memilih GoPay, QRIS, atau transfer virtual account bank.
 // Mengembalikan alamat halaman bayar. Status tetap dikonfirmasi lewat fetchStatus/webhook, bukan dari alamat kembali.
 export async function createSnap(o: { orderId: string; amount: number; itemName: string; finishUrl: string; email?: string | null }): Promise<{ payUrl: string; token: string }> {
-  const res = await fetch(SNAP_BASE + '/snap/v1/transactions', {
-    method: 'POST',
-    headers: { Accept: 'application/json', 'Content-Type': 'application/json', Authorization: authHeader() },
-    body: JSON.stringify({
-      transaction_details: { order_id: o.orderId, gross_amount: o.amount },
-      item_details: [{ id: 'pro', price: o.amount, quantity: 1, name: o.itemName }],
-      enabled_payments: SNAP_METHODS,
-      expiry: { unit: 'hours', duration: 24 },
-      callbacks: { finish: o.finishUrl },
-      ...(o.email ? { customer_details: { email: o.email } } : {}),
-    }),
-    cache: 'no-store',
-    signal: AbortSignal.timeout(10_000),
-  });
-  const d = (await res.json().catch(() => null)) as Record<string, unknown> | null;
-  if (!d || res.status >= 300) {
-    const msg = Array.isArray(d?.error_messages) ? (d!.error_messages as string[]).join('; ') : `HTTP ${res.status}`;
-    throw new Error(`Midtrans menolak transaksi: ${msg}`);
+  const base = {
+    transaction_details: { order_id: o.orderId, gross_amount: o.amount },
+    item_details: [{ id: 'pro', price: o.amount, quantity: 1, name: o.itemName }],
+    expiry: { unit: 'hours', duration: 24 },
+    callbacks: { finish: o.finishUrl },
+    ...(o.email ? { customer_details: { email: o.email } } : {}),
+  };
+  // Coba dengan daftar metode kita. Kalau ada yang belum aktif di akun Midtrans lalu ditolak, ulangi tanpa daftar
+  // supaya Midtrans menampilkan semua metode yang sudah aktif di dashboard.
+  let last = '';
+  for (const body of [{ ...base, enabled_payments: SNAP_METHODS }, base]) {
+    const res = await fetch(SNAP_BASE + '/snap/v1/transactions', {
+      method: 'POST',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json', Authorization: authHeader() },
+      body: JSON.stringify(body),
+      cache: 'no-store',
+      signal: AbortSignal.timeout(10_000),
+    });
+    const d = (await res.json().catch(() => null)) as Record<string, unknown> | null;
+    const url = String(d?.redirect_url ?? '');
+    if (res.status < 300 && isSnapUrl(url)) return { payUrl: url, token: String(d?.token ?? '') };
+    const msg = Array.isArray(d?.error_messages) ? (d!.error_messages as string[]).join('; ') : String(d?.status_message ?? '');
+    last = `HTTP ${res.status} ${msg}`.trim();
+    console.error(`Snap ditolak (${PROD ? 'production' : 'sandbox'}): ${last}`);
+    if (res.status === 401) break; // key salah: mengulang tidak membantu
   }
-  const payUrl = isSnapUrl(String(d.redirect_url ?? '')) ? String(d.redirect_url) : '';
-  if (!payUrl) throw new Error('Midtrans tidak mengirim halaman bayar.');
-  return { payUrl, token: String(d.token ?? '') };
+  throw new Error(`Midtrans menolak transaksi: ${last}`);
 }
