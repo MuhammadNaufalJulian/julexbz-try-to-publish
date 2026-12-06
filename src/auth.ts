@@ -30,8 +30,13 @@ const providers = [
   }),
 ];
 
-if (process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET) {
-  providers.push(Google({ clientId: process.env.AUTH_GOOGLE_ID, clientSecret: process.env.AUTH_GOOGLE_SECRET }) as never);
+// Client ID Google selalu berakhiran .apps.googleusercontent.com. Nilai lain (salah tempel) dianggap belum diatur,
+// supaya tombol Google tidak muncul dan mengarah ke error "invalid_client".
+const gid = (process.env.AUTH_GOOGLE_ID || '').trim();
+const gsecret = (process.env.AUTH_GOOGLE_SECRET || '').trim();
+const GOOGLE_OK = /^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$/i.test(gid) && gsecret.length >= 10 && !/\s/.test(gsecret);
+if (GOOGLE_OK) {
+  providers.push(Google({ clientId: gid, clientSecret: gsecret }) as never);
 }
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
@@ -67,4 +72,4 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   },
 });
 
-export const googleEnabled = Boolean(process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET);
+export const googleEnabled = GOOGLE_OK;

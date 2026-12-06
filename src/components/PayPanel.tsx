@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-type Props = { price: number; listPrice: number; siteHref: string; initialVoucher: string; resumeOrder?: string };
+type Props = { price: number; listPrice: number; siteHref: string; initialVoucher: string; resumeOrder?: string; backed?: boolean };
 type View =
   | { kind: 'form' }
   | { kind: 'loading' }
@@ -15,7 +15,9 @@ type Applied = { code: string; discount: number; final: number; trialDays: numbe
 
 const rp = (n: number) => 'Rp ' + n.toLocaleString('id-ID');
 
-export default function PayPanel({ price, listPrice, siteHref, initialVoucher, resumeOrder }: Props) {
+export default function PayPanel({ price, listPrice, siteHref, initialVoucher, resumeOrder, backed }: Props) {
+  const [payUrl, setPayUrl] = useState<string | null>(null);
+  const [polled, setPolled] = useState(false);
   const [v, setV] = useState<View>(resumeOrder ? { kind: 'wait', orderId: resumeOrder } : { kind: 'form' });
   const [code, setCode] = useState(initialVoucher);
   const [applied, setApplied] = useState<Applied | null>(null);
@@ -86,6 +88,8 @@ export default function PayPanel({ price, listPrice, siteHref, initialVoucher, r
         const res = await fetch(`/api/pay/status?order=${encodeURIComponent(orderId)}`, { cache: 'no-store' });
         const d = await res.json().catch(() => ({}));
         if (stop || !d.ok) return;
+        setPolled(true);
+        setPayUrl(typeof d.payUrl === 'string' ? d.payUrl : null);
         if (d.status === 'paid') setV({ kind: 'paid' });
         else if (d.status === 'expired' || d.status === 'failed') setV({ kind: 'expired' });
       } catch {
@@ -117,11 +121,17 @@ export default function PayPanel({ price, listPrice, siteHref, initialVoucher, r
   if (v.kind === 'loading') return <p className="note" aria-live="polite">Menyiapkan pembayaran...</p>;
 
   if (v.kind === 'wait') {
+    const unfinished = backed || polled;
     return (
       <div className="box payqr" role="status">
-        <h2>Mengecek pembayaran...</h2>
-        <p className="note" aria-live="polite">Kalau kamu sudah membayar, halaman ini otomatis berubah dalam beberapa detik. Untuk transfer virtual account, situs terbit setelah bank mengonfirmasi (biasanya beberapa menit). Halaman boleh ditutup, situs tetap terbit otomatis dan bukti bayar dikirim ke emailmu.</p>
+        <h2>{unfinished ? (backed ? 'Pembayaran belum selesai' : 'Menunggu pembayaran') : 'Mengecek pembayaran...'}</h2>
+        <p className="note" aria-live="polite">
+          {unfinished
+            ? 'Belum ada pembayaran yang kami terima. Kalau kamu sudah membayar atau memilih transfer virtual account, halaman ini otomatis berubah setelah bank mengonfirmasi (biasanya beberapa menit), dan bukti bayar dikirim ke emailmu. Kalau belum, lanjutkan pembayaran di bawah.'
+            : 'Sebentar, kami cek ke Midtrans.'}
+        </p>
         <div className="cta">
+          {payUrl ? <a className="btn primary" href={payUrl}>Lanjutkan pembayaran</a> : null}
           <button type="button" className="btn" onClick={() => setV({ kind: 'form' })}>Buat pembayaran baru</button>
           <a className="btn" href="/dashboard">Ke dashboard</a>
         </div>

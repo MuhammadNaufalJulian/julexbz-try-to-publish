@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import { getOrder, syncOrder } from '@/lib/orders';
+import { isSnapUrl } from '@/lib/pay';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,7 +19,9 @@ export async function GET(req: Request) {
   if (!order || order.userId !== userId) return NextResponse.json({ ok: false, error: 'Pesanan tidak ditemukan.' }, { status: 404 });
 
   try {
-    return NextResponse.json({ ok: true, status: await syncOrder(order) });
+    const status = await syncOrder(order);
+    const payUrl = status === 'pending' && order.qrUrl && isSnapUrl(order.qrUrl) ? order.qrUrl : null;
+    return NextResponse.json({ ok: true, status, payUrl });
   } catch (e) {
     console.error('Gagal cek status', e);
     return NextResponse.json({ ok: true, status: order.status });
