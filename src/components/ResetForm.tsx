@@ -2,6 +2,7 @@
 
 import { useActionState } from 'react';
 import Link from 'next/link';
+import AuthFrame from './AuthFrame';
 import { requestReset, resetPassword, type ResetState } from '@/app/actions';
 
 export default function ResetForm({ token }: { token?: string }) {
@@ -9,16 +10,16 @@ export default function ResetForm({ token }: { token?: string }) {
 
   if (state?.done) {
     return (
-      <div className="authbox">
+      <AuthFrame>
         <h1>Cek email kamu</h1>
         <p className="note">Kalau email itu terdaftar, tautan untuk mengatur ulang password sudah dikirim. Berlaku 60 menit. Cek juga folder spam.</p>
         <p className="note"><Link href="/masuk">Kembali ke halaman masuk</Link></p>
-      </div>
+      </AuthFrame>
     );
   }
 
   return (
-    <div className="authbox">
+    <AuthFrame>
       <h1>{token ? 'Password baru' : 'Lupa password'}</h1>
       <form action={action}>
         {token ? (
@@ -42,6 +43,6 @@ export default function ResetForm({ token }: { token?: string }) {
         </button>
       </form>
       <p className="note"><Link href="/masuk">Kembali ke halaman masuk</Link></p>
-    </div>
+    </AuthFrame>
   );
 }

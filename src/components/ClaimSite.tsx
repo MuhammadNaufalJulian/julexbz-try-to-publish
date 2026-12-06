@@ -1,14 +1,14 @@
 'use client';
 
 import { useActionState } from 'react';
+import AuthFrame from './AuthFrame';
 import { claimSite, logout, type FormState } from '@/app/actions';
 
 export default function ClaimSite({ single, rootHost, name }: { single: boolean; rootHost: string; name: string }) {
   const [state, action, pending] = useActionState<FormState, FormData>(claimSite, undefined);
 
   return (
-    <div className="pad">
-      <div className="authbox">
+    <AuthFrame>
         <h1>Halo, {name}</h1>
         <p className="note">
           {single ? 'Satu langkah lagi: buat situsmu.' : 'Pilih alamat situsmu. Pengunjung akan membukanya di alamat ini.'}
@@ -27,7 +27,6 @@ export default function ClaimSite({ single, rootHost, name }: { single: boolean;
         <form action={logout}>
           <button type="submit" className="btn sm">Keluar</button>
         </form>
-      </div>
-    </div>
+    </AuthFrame>
   );
 }

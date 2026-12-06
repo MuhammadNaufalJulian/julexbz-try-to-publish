@@ -12,8 +12,8 @@ export default async function Page() {
   if (session?.user?.id) redirect('/dashboard');
   const canRegister = MODE === 'multi' || (await countUsers()) === 0;
   return (
-    <div className="pad">
+    <>
       <AuthForm kind="login" google={googleEnabled} canRegister={canRegister} />
-    </div>
+    </>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import './templates.css';
+import './app.css';
 
 export const metadata: Metadata = {
   title: { default: 'julexbz.com', template: '%s' },

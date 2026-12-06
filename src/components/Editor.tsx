@@ -215,10 +215,15 @@ export default function Editor({ initial, slug: initialSlug, plan, publicUrl, ro
   }, [single, publicUrl, rootUrl, savedSlug]);
 
   return (
-    <div className="ed" data-view={view}>
+    <div className="ed jxapp" data-view={view}>
+      <div className="ribbon" aria-hidden="true" />
       <div className="pad">
         <header className="ed-top">
-          <strong>Dashboard</strong>
+          <a className="brand" href="/">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.png" width={30} height={30} alt="" />
+            <strong>Dashboard</strong>
+          </a>
           <span className="pill">{plan}</span>
           {admin ? <a className="btn" href="/admin/voucher">Voucher</a> : null}
           {live ? <a className="btn" href={livePublicUrl} target="_blank" rel="noopener noreferrer">Buka situs</a> : null}

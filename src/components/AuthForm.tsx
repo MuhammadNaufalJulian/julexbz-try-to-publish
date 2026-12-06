@@ -2,6 +2,7 @@
 
 import { useActionState } from 'react';
 import Link from 'next/link';
+import AuthFrame from './AuthFrame';
 import { googleLogin, login, register, type FormState } from '@/app/actions';
 
 export default function AuthForm({ kind, google, canRegister }: { kind: 'login' | 'register'; google: boolean; canRegister: boolean }) {
@@ -9,7 +10,7 @@ export default function AuthForm({ kind, google, canRegister }: { kind: 'login' 
   const isLogin = kind === 'login';
 
   return (
-    <div className="authbox">
+    <AuthFrame>
       <h1>{isLogin ? 'Masuk' : 'Buat akun'}</h1>
       {google ? (
         <>
@@ -58,6 +59,6 @@ export default function AuthForm({ kind, google, canRegister }: { kind: 'login' 
           <>Sudah punya akun? <Link href="/masuk">Masuk</Link></>
         )}
       </p>
-    </div>
+    </AuthFrame>
   );
 }

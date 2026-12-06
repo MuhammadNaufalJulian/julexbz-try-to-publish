@@ -1,0 +1,49 @@
+/* Palet oranye (Business Zone) untuk login dan dashboard. Hijau (Build) dan ungu (Battle) hanya aksen kecil seperti di logo. */
+.jxauth{
+  --accent:#C2570A;--accent-fg:#fff;--or:#E8760F;--or-l:#FFF4E8;--or-m:#FBD9B5;--gr:#128A4B;--pu:#4B2A96;
+  --bg:#fff;--fg:#1B1F2A;--muted:#5B6474;--line:#E6E2DC;--surface:#fff;--danger:#B3261E;
+  min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#FFF7EE 0,#fff 360px);color:var(--fg);color-scheme:light;
+}
+.jxauth .ribbon,.jxapp .ribbon{height:5px;background:linear-gradient(90deg,var(--gr,#128A4B) 0 33%,var(--or,#E8760F) 33% 66%,var(--pu,#4B2A96) 66% 100%)}
+.jxauth .top{width:100%;max-width:64rem;margin:0 auto;padding:1rem 16px}
+.jxauth .brand{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--fg);font:700 1.05rem var(--display)}
+.jxauth .brand img{border-radius:8px}
+.jxauth main{flex:1;display:flex;justify-content:center;align-items:flex-start;padding:1rem 16px 2rem}
+.jxauth .authbox{width:100%;max-width:26rem;margin:0;padding:1.6rem;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(27,31,42,.04),0 8px 24px rgba(194,87,10,.08)}
+.jxauth .authbox h1{font:700 1.7rem/1.15 var(--display);letter-spacing:-.01em}
+.jxauth .fld label{font:500 .82rem var(--body);color:var(--fg)}
+.jxauth .fld input{border-radius:10px;border:1px solid #D9D3CB;background:#fff;padding:.7rem .8rem}
+.jxauth .fld input:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 3px var(--or-m)}
+.jxauth .btn{border-radius:10px;border-color:#D9D3CB;background:#fff;color:var(--fg)}
+.jxauth .btn:hover{border-color:var(--or)}
+.jxauth .btn.primary{background:var(--or);border-color:var(--or);color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(232,118,15,.28)}
+.jxauth .btn.primary:hover{background:var(--accent);border-color:var(--accent)}
+.jxauth .gbtn{background:#fff;color:#1f1f1f;border-color:#dadce0;box-shadow:none}
+.jxauth a{color:var(--accent);font-weight:500}
+.jxauth .divider{color:var(--muted)}
+.jxauth .err{background:#FDECEA;border:1px solid #F3C4C0;border-radius:10px;padding:.55rem .75rem}
+.jxauth .powered{text-align:center;color:var(--muted);font:400 .78rem var(--body);margin:0;padding:0 16px 1.5rem}
+
+/* Dashboard: hanya area kontrol yang berubah. Pratinjau situs tetap memakai tema pemiliknya. */
+.jxapp > .pad,.jxapp .ed-edit{--accent:#C2570A;--accent-fg:#fff;--or:#E8760F;--or-l:#FFF4E8;--or-m:#FBD9B5}
+@media (prefers-color-scheme:dark){.jxapp > .pad,.jxapp .ed-edit{--accent:#FF9A4D;--accent-fg:#1B1206;--or-l:#2A1B0D;--or-m:#5A3513}}
+.jxapp .ed-edit .site{--accent:#2845F5;--accent-fg:#fff}
+@media (prefers-color-scheme:dark){.jxapp .ed-edit .site{--accent:#8197FF;--accent-fg:#0D1017}}
+.jxapp > .pad{background:linear-gradient(180deg,var(--or-l),transparent 140px)}
+.jxapp .ed-top{padding-block:.8rem}
+.jxapp .ed-top .brand{display:inline-flex;align-items:center;gap:.55rem;margin-right:auto;text-decoration:none;color:var(--fg);font:700 1.05rem var(--display)}
+.jxapp .ed-top .brand img{width:30px;height:30px;border-radius:7px}
+.jxapp .ed-top .brand strong{margin:0}
+.jxapp .pill{background:var(--or-l);border-color:var(--or-m);color:var(--accent);font-weight:600}
+.jxapp .btn{border-radius:10px}
+.jxapp .btn.primary{background:var(--or);border-color:var(--or);color:#fff;font-weight:600}
+.jxapp .btn.primary:hover:not(:disabled){background:var(--accent);border-color:var(--accent)}
+@media (prefers-color-scheme:dark){.jxapp .btn.primary{color:#1B1206}}
+.jxapp .btn:hover:not(:disabled){border-color:var(--or)}
+.jxapp .banner{border-color:var(--or-m);background:var(--or-l);border-radius:12px;margin-bottom:.6rem}
+.jxapp .banner.warn{border-color:var(--or);}
+.jxapp .tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--or)}
+.jxapp .ed-edit .fld input:focus,.jxapp .ed-edit .fld textarea:focus,.jxapp .ed-edit .fld select:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 3px var(--or-m)}
+.jxapp .ed-edit .fld input,.jxapp .ed-edit .fld textarea,.jxapp .ed-edit .fld select{border-radius:10px}
+.jxapp .box{border-radius:12px}
+.jxapp .themebtn[aria-pressed="true"]{border-color:var(--or);box-shadow:0 0 0 1px var(--or)}

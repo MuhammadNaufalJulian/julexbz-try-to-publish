@@ -12,8 +12,8 @@ export default async function Page() {
   if (session?.user?.id) redirect('/dashboard');
   if (MODE === 'single' && (await countUsers()) > 0) redirect('/masuk');
   return (
-    <div className="pad">
+    <>
       <AuthForm kind="register" google={googleEnabled} canRegister />
-    </div>
+    </>
   );
 }
