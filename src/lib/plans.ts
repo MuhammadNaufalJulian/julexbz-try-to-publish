@@ -1,4 +1,4 @@
-// Paket langganan. Pembayaran lewat QRIS (Midtrans), lihat src/lib/orders.ts.
+// Paket langganan. Pembayaran lewat Midtrans (GoPay, QRIS, VA bank), lihat src/lib/orders.ts.
 
 export type PlanId = 'free' | 'trial' | 'pro';
 
@@ -24,7 +24,7 @@ export const PLANS: { id: PlanId; name: string; price: string; was: string; poin
       'Kartu 3D depan dan belakang, bisa dibagikan lewat tautan',
       '23 template (playful dan khusus profesi) dan 6 warna, ekspor CV ke PDF',
       'Dashboard untuk edit kapan saja',
-      'Bayar mudah lewat QRIS (GoPay, OVO, DANA, ShopeePay, m-banking)',
+      'Bayar lewat GoPay, QRIS, atau transfer bank (BNI, BRI, Mandiri, Permata, CIMB, BSI)',
     ],
   },
 ];

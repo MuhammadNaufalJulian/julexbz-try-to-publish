@@ -105,35 +105,45 @@ export default function PayPanel({ price, listPrice, siteHref, initialVoucher, r
 
   if (v.kind === 'paid') {
     return (
-      <div className="box payok" role="status">
+      <div className="state" role="status">
+        <div className="badge ok"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#128A4B" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" /></svg></div>
         <h2>{v.trialDays ? `Percobaan ${v.trialDays} hari dimulai` : total === 0 ? 'Voucher berhasil dipakai' : 'Pembayaran berhasil'}</h2>
         <p>Situsmu sudah terbit dan bisa dibuka siapa saja.</p>
-        {v.trialDays ? <p className="note">Setelah {v.trialDays} hari situs berhenti tampil. Bayar kapan saja dari dashboard untuk melanjutkan.</p> : null}
-        <p className="linkrow"><code>{siteHref}</code></p>
-        <div className="cta">
-          <a className="btn primary lg" href={siteHref} target="_blank" rel="noopener noreferrer">Buka situs</a>
-          <a className="btn lg" href="/dashboard">Kembali ke dashboard</a>
+        {v.trialDays ? <p>Setelah {v.trialDays} hari situs berhenti tampil. Bayar kapan saja dari dashboard untuk melanjutkan.</p> : null}
+        <span className="site-link">{siteHref}</span>
+        <div className="acts">
+          <a className="btn primary" href={siteHref} target="_blank" rel="noopener noreferrer">Buka situs</a>
+          <a className="btn" href="/dashboard">Ke dashboard</a>
         </div>
       </div>
     );
   }
 
-  if (v.kind === 'loading') return <p className="note" aria-live="polite">Menyiapkan pembayaran...</p>;
+  if (v.kind === 'loading') {
+    return (
+      <div className="state" role="status" aria-live="polite">
+        <div className="badge wait"><svg className="spin" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#FBD9B5" strokeWidth="3" /><path d="M21 12a9 9 0 00-9-9" fill="none" stroke="#E8760F" strokeWidth="3" strokeLinecap="round" /></svg></div>
+        <h2>Menyiapkan pembayaran</h2>
+        <p>Sebentar, kamu akan diarahkan ke halaman bayar.</p>
+      </div>
+    );
+  }
 
   if (v.kind === 'wait') {
     const unfinished = backed || polled;
     return (
-      <div className="box payqr" role="status">
+      <div className="state" role="status">
+        <div className="badge wait"><svg className={unfinished ? '' : 'spin'} width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">{unfinished ? <path d="M12 6v6l4 2" fill="none" stroke="#E8760F" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /> : <><circle cx="12" cy="12" r="9" fill="none" stroke="#FBD9B5" strokeWidth="3" /><path d="M21 12a9 9 0 00-9-9" fill="none" stroke="#E8760F" strokeWidth="3" strokeLinecap="round" /></>}</svg></div>
         <h2>{unfinished ? (backed ? 'Pembayaran belum selesai' : 'Menunggu pembayaran') : 'Mengecek pembayaran...'}</h2>
-        <p className="note" aria-live="polite">
+        <p aria-live="polite">
           {unfinished
             ? 'Belum ada pembayaran yang kami terima. Kalau kamu sudah membayar atau memilih transfer virtual account, halaman ini otomatis berubah setelah bank mengonfirmasi (biasanya beberapa menit), dan bukti bayar dikirim ke emailmu. Kalau belum, lanjutkan pembayaran di bawah.'
             : 'Sebentar, kami cek ke Midtrans.'}
         </p>
-        <div className="cta">
+        <div className="acts">
           {payUrl ? <a className="btn primary" href={payUrl}>Lanjutkan pembayaran</a> : null}
           <button type="button" className="btn" onClick={() => setV({ kind: 'form' })}>Buat pembayaran baru</button>
-          <a className="btn" href="/dashboard">Ke dashboard</a>
+          <a className="btn ghost" href="/dashboard">Ke dashboard</a>
         </div>
       </div>
     );
@@ -141,52 +151,59 @@ export default function PayPanel({ price, listPrice, siteHref, initialVoucher, r
 
   if (v.kind === 'qr') {
     return (
-      <div className="box payqr">
-        <p className="payamt">{rp(v.amount)}</p>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="qr" src={v.qrUrl} width={280} height={280} alt="Kode QRIS untuk membayar" />
-        <ol className="paysteps">
+      <div className="state">
+        <p className="amt">{rp(v.amount)}</p>
+        <div className="qrbox">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={v.qrUrl} width={260} height={260} alt="Kode QRIS untuk membayar" />
+        </div>
+        <ol className="steps">
           <li>Buka GoPay, OVO, DANA, ShopeePay, atau aplikasi m-banking.</li>
           <li>Pilih Scan atau Bayar, lalu arahkan ke kode di atas.</li>
-          <li>Kalau kamu membuka halaman ini dari HP yang sama, simpan gambar kode (tekan lama), lalu pilih &quot;unggah dari galeri&quot; di menu Scan aplikasi pembayaranmu.</li>
+          <li>Kalau membuka halaman ini dari HP yang sama, simpan gambar kode (tekan lama), lalu pilih &quot;unggah dari galeri&quot; di menu Scan.</li>
         </ol>
-        <p className="note" aria-live="polite">Halaman ini otomatis berubah setelah pembayaran diterima. Kode berlaku beberapa menit.</p>
-        <button type="button" className="btn sm" onClick={() => setV({ kind: 'form' })}>Ganti voucher</button>
+        <p aria-live="polite">Halaman ini otomatis berubah setelah pembayaran diterima. Kode berlaku beberapa menit.</p>
+        <div className="acts"><button type="button" className="btn" onClick={() => setV({ kind: 'form' })}>Ganti metode atau voucher</button></div>
       </div>
     );
   }
 
+  const blocked = checking || (!!code.trim() && !applied);
   return (
-    <div className="box payform">
-      {v.kind === 'error' ? <p role="alert">{v.msg}</p> : null}
-      {v.kind === 'expired' ? <p role="alert">Pembayaran sudah kedaluwarsa. Buat pembayaran baru untuk melanjutkan.</p> : null}
+    <div>
+      {v.kind === 'error' ? <p className="err" role="alert">{v.msg}</p> : null}
+      {v.kind === 'expired' ? <p className="err" role="alert">Pembayaran sudah kedaluwarsa. Buat pembayaran baru untuk melanjutkan.</p> : null}
       <div className="fld">
         <label htmlFor="voucher">Kode voucher (opsional)</label>
-        <div className="linkrow">
-          <input id="voucher" type="text" value={code} maxLength={30} autoComplete="off" autoCapitalize="characters" spellCheck={false} onChange={(e) => { setCode(e.target.value.toUpperCase()); setApplied(null); setVmsg(''); }} />
+        <div className="row">
+          <input id="voucher" type="text" value={code} maxLength={30} autoComplete="off" autoCapitalize="characters" spellCheck={false} placeholder="Masukkan kode" onChange={(e) => { setCode(e.target.value.toUpperCase()); setApplied(null); setVmsg(''); }} />
           <button type="button" className="btn" disabled={checking || !code.trim()} onClick={() => apply(code)}>{checking ? 'Mengecek...' : 'Terapkan'}</button>
         </div>
-        {vmsg ? <p className="note" role="alert">{vmsg}</p> : null}
+        {vmsg ? <p className="okmsg" role="alert" style={{ color: '#8C1D18' }}>{vmsg}</p> : null}
+        {applied && !vmsg ? <p className="okmsg" role="status" style={{ color: '#128A4B' }}>Voucher {applied.code} terpasang.</p> : null}
+        {code.trim() && !applied && !checking ? <p className="okmsg">Tekan Terapkan dulu, atau kosongkan kode untuk membayar harga penuh.</p> : null}
       </div>
-      <dl className="paysum">
-        {listPrice > price ? <div><dt>Harga normal</dt><dd><s className="was">{rp(listPrice)}</s></dd></div> : null}
-        {listPrice > price ? <div><dt>Diskon promo</dt><dd>-{rp(listPrice - price)}</dd></div> : null}
-        <div><dt>Harga</dt><dd>{rp(price)}</dd></div>
-        {applied && !trial ? <div><dt>Diskon ({applied.code})</dt><dd>-{rp(applied.discount)}</dd></div> : null}
-        {trial ? <div><dt>Percobaan gratis ({applied!.code})</dt><dd>{trial} hari</dd></div> : null}
+      <dl className="sum">
+        {listPrice > price ? <div><dt>Harga normal</dt><dd><s>{rp(listPrice)}</s></dd></div> : null}
+        {listPrice > price ? <div className="disc"><dt>Diskon promo</dt><dd>-{rp(listPrice - price)}</dd></div> : null}
+        {applied && !trial ? <div className="disc"><dt>Voucher ({applied.code})</dt><dd>-{rp(applied.discount)}</dd></div> : null}
+        {trial ? <div className="disc"><dt>Percobaan gratis ({applied!.code})</dt><dd>{trial} hari</dd></div> : null}
         <div className="tot"><dt>{trial ? 'Bayar hari ini' : 'Total'}</dt><dd>{rp(total)}</dd></div>
       </dl>
-      {trial ? <p className="note">Setelah {trial} hari situs berhenti tampil kecuali kamu melanjutkan dengan {rp(price)} per tahun.</p> : null}
-      <button type="button" className="btn primary lg" disabled={checking || (!!code.trim() && !applied)} onClick={() => create(applied ? applied.code : null, 'semua')}>
-        {trial ? `Mulai percobaan ${trial} hari` : total === 0 ? 'Terbitkan situs' : 'Lanjut bayar'}
+      {trial ? <p className="hint">Setelah {trial} hari situs berhenti tampil kecuali kamu melanjutkan dengan {rp(price)} per tahun.</p> : null}
+      <button type="button" className="btn primary lg" disabled={blocked} onClick={() => create(applied ? applied.code : null, 'semua')}>
+        {trial ? `Mulai percobaan ${trial} hari` : total === 0 ? 'Terbitkan situs' : `Bayar ${rp(total)}`}
       </button>
       {!trial && total > 0 ? (
         <>
-          <p className="note">Pilih GoPay, QRIS, atau transfer virtual account (BNI, BRI, Mandiri, Permata, CIMB, BSI) di halaman berikutnya.</p>
-          <button type="button" className="btn" disabled={checking || (!!code.trim() && !applied)} onClick={() => create(applied ? applied.code : null, 'qris')}>Bayar QRIS langsung di sini</button>
+          <div className="methods" aria-label="Metode pembayaran">
+            {['GoPay', 'QRIS', 'BNI', 'BRI', 'Mandiri', 'Permata', 'CIMB', 'BSI'].map((m) => <span key={m}>{m}</span>)}
+          </div>
+          <p className="hint">Pilih metode di halaman pembayaran Midtrans. Metode yang tersedia mengikuti yang sedang aktif.</p>
+          <div className="or">atau</div>
+          <button type="button" className="btn lg" disabled={blocked} onClick={() => create(applied ? applied.code : null, 'qris')}>Tampilkan QRIS di halaman ini</button>
         </>
       ) : null}
-      {code.trim() && !applied ? <p className="note">Tekan Terapkan dulu, atau kosongkan kode untuk membayar harga penuh.</p> : null}
     </div>
   );
 }
