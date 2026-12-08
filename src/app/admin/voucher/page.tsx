@@ -14,7 +14,7 @@ export default async function Page() {
     <div className="site" data-template="klasik" data-theme="cobalt">
       <div className="pad">
         <main className="wrap vadm">
-          <a href="/dashboard" className="btn sm">Kembali ke dashboard</a>
+          <a href="/dashboard" className="btn sm">Kembali ke dashboard</a> <a href="/admin/performa" className="btn sm">Performa</a>
           <h1>Pembuat voucher</h1>
           <VoucherAdmin price={PRO.amount} rootUrl={process.env.NEXT_PUBLIC_ROOT_URL || ''} />
         </main>

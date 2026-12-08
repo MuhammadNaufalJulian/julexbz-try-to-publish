@@ -47,3 +47,22 @@
 .jxapp .ed-edit .fld input,.jxapp .ed-edit .fld textarea,.jxapp .ed-edit .fld select{border-radius:10px}
 .jxapp .box{border-radius:12px}
 .jxapp .themebtn[aria-pressed="true"]{border-color:var(--or);box-shadow:0 0 0 1px var(--or)}
+
+/* Halaman admin performa */
+.perf{max-width:980px;padding:24px 0 64px}
+.perf h1{margin:18px 0 6px}.perf h2{margin:36px 0 12px;font-size:22px}.perf h3{margin:22px 0 8px;font-size:15px;opacity:.8}
+.perf-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.perf-range{margin-left:auto;display:flex;gap:4px}
+.perf-range a{padding:7px 14px;border-radius:999px;border:1.5px solid #E5D5C3;color:#5A4A3A;text-decoration:none;font-weight:700;font-size:14px}
+.perf-range a.on{background:#E8760F;border-color:#E8760F;color:#fff}
+.perf .note{font-size:13px;opacity:.75;line-height:1.5;max-width:70ch}
+.perf .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.perf .card{border:1.5px solid #EADCCB;border-radius:16px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:4px;color:#2B2118}
+.perf .card span{font-size:13px;opacity:.7}.perf .card b{font-size:26px;letter-spacing:-.02em;color:#C2570A}.perf .card small{font-size:12px;opacity:.65}
+.perf .bars{display:flex;align-items:flex-end;gap:2px;height:120px;padding:8px;border:1.5px solid #EADCCB;border-radius:14px;background:#fff}
+.perf .bar{flex:1;height:100%;display:flex;align-items:flex-end}.perf .bar i{display:block;width:100%;background:#E8760F;border-radius:3px 3px 0 0;min-height:2px}
+.perf table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:1.5px solid #EADCCB;border-radius:12px;overflow:hidden}
+.perf th,.perf td{padding:9px 12px;text-align:left;border-bottom:1px solid #F2E8DC;color:#2B2118;word-break:break-word}
+.perf th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;opacity:.7;background:#FFF7EE}.perf .r{text-align:right}
+.perf .empty{font-size:14px;opacity:.6}
+.perf .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}

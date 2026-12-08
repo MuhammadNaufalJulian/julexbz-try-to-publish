@@ -204,7 +204,7 @@ PREPARE o_settle AS
     update orders set status = 'paid', paid_at = now() where id = $1 and status <> 'paid' returning site_id, plan, voucher_code
   ),
   v as (
-    update vouchers set used = used + 1 where code = (select voucher_code from o) returning 1
+    update vouchers set used = used + 1 where code = any(string_to_array((select voucher_code from o), ',')) returning 1
   )
   update sites s set plan = o.plan, published = true,
     plan_expires_at = case when o.plan = 'trial' then now() + make_interval(days => $3)
@@ -275,7 +275,7 @@ update sites set published = true where id = :'site_a';
 -- ---------- voucher ----------
 PREPARE v_get AS select code, kind, value, max_uses, used, expires_at, active from vouchers where code = $1;
 PREPARE o_create_v AS insert into orders (id, user_id, site_id, plan, amount, voucher_code, discount) values ($1, $2, $3, $4, $5, $6, $7);
-PREPARE v_user_used AS select 1 from orders where user_id = $1 and voucher_code = $2 and status = 'paid' limit 1;
+PREPARE v_user_used AS select 1 from orders where user_id = $1 and $2 = any(string_to_array(voucher_code, ',')) and status = 'paid' limit 1;
 
 insert into vouchers (code, kind, value, max_uses) values ('PROMO20', 'percent', 20, 2);
 EXECUTE v_get('PROMO20') \gset vg_

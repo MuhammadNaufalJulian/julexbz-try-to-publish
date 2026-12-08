@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import './templates.css';
 import './app.css';
+import Tracker from '@/components/Tracker';
 
 export const metadata: Metadata = {
   title: { default: 'julexbz.com', template: '%s' },
@@ -25,7 +26,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;700;800&family=Unbounded:wght@500;700&family=Fredoka:wght@500;600;700&family=Bagel+Fat+One&family=Press+Start+2P&family=Bangers&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@600;800&family=Cormorant+Garamond:wght@500;700&family=Syne:wght@700;800&family=Bebas+Neue&display=swap"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Tracker />
+      </body>
     </html>
   );
 }

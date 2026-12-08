@@ -15,6 +15,7 @@ export const LEGAL: Record<LegalDoc['slug'], LegalDoc> = {
         'Akun: email, nama, dan kata sandi. Kata sandi disimpan dalam bentuk hash (bcrypt), jadi kami tidak bisa membacanya.',
         'Isi situs: teks, tautan, dan foto yang kamu isi di dashboard. Isi situs yang diterbitkan bisa dilihat siapa pun yang membuka alamatnya.',
         'Pembayaran: nomor pesanan, nominal, status, dan kode voucher yang dipakai. Kami tidak menyimpan data e-wallet atau rekening kamu; pembayaran QRIS diproses oleh Midtrans.',
+        'Statistik kunjungan: halaman yang dibuka, asal tautan (nama situs perujuk), jenis perangkat, dan klik pada tombol atau tautan keluar. Tanpa cookie dan tanpa menyimpan alamat IP; pengunjung dibedakan lewat kode acak yang berganti setiap hari. Pengaturan "Do Not Track" di browser dihormati.',
         'Teknis: catatan percobaan masuk dan permintaan reset password untuk membatasi penyalahgunaan, serta log server standar dari penyedia hosting.',
       ] },
       { h: 'Untuk apa data dipakai', p: [

@@ -19,6 +19,24 @@ export function normalizeCode(v: unknown): string | null {
   return /^[A-Z0-9_-]{3,30}$/.test(c) ? c : null;
 }
 
+// Beberapa kode sekaligus. Satu pesanan boleh memakai sampai MAX_CODES kode. Kode ditulis dipisah koma, spasi, atau +.
+export const MAX_CODES = 3;
+
+// null = ada kode yang bentuknya salah, kembar, atau kebanyakan. [] = tidak ada kode.
+export function parseCodes(raw: unknown): string[] | null {
+  if (raw === undefined || raw === null) return [];
+  const parts = Array.isArray(raw) ? raw : typeof raw === 'string' ? raw.split(/[\s,;+]+/) : null;
+  if (!parts) return null;
+  const out: string[] = [];
+  for (const p of parts) {
+    if (typeof p === 'string' && p.trim() === '') continue;
+    const c = normalizeCode(p);
+    if (!c || out.includes(c)) return null;
+    out.push(c);
+  }
+  return out.length > MAX_CODES ? null : out;
+}
+
 export function computeDiscount(price: number, kind: 'percent' | 'fixed', value: number): { discount: number; final: number } {
   const raw = kind === 'percent' ? Math.floor((price * Math.min(value, 100)) / 100) : value;
   const discount = Math.max(0, Math.min(price, Math.floor(raw)));
@@ -26,6 +44,35 @@ export function computeDiscount(price: number, kind: 'percent' | 'fixed', value:
 }
 
 export type VoucherCheck = { ok: true; discount: number; final: number; trialDays?: number } | { ok: false; reason: 'inactive' | 'expired' | 'exhausted' | 'too_small' };
+
+// Alasan sebuah voucher tidak bisa dipakai sekarang (null = bisa). Tidak memeriksa sisa harga.
+export function voucherStatus(v: Voucher, now: Date = new Date()): 'inactive' | 'expired' | 'exhausted' | null {
+  if (!v.active) return 'inactive';
+  if (v.expiresAt && v.expiresAt.getTime() <= now.getTime()) return 'expired';
+  if (v.maxUses !== null && v.used >= v.maxUses) return 'exhausted';
+  return null;
+}
+
+export type Combined = { ok: true; discount: number; final: number; lines: { code: string; discount: number }[] } | { ok: false; reason: 'status' | 'trial' | 'too_small' };
+
+// Gabungan beberapa voucher: persen dihitung berurutan dari harga yang tersisa (50% lalu 50% = 75%, bukan 100%),
+// lalu potongan nominal dikurangkan. Voucher percobaan tidak boleh digabung. Hasil tidak boleh di bawah nol.
+export function combineVouchers(vs: Voucher[], price: number, now: Date = new Date()): Combined {
+  for (const v of vs) {
+    if (voucherStatus(v, now)) return { ok: false, reason: 'status' };
+    if (v.kind === 'trial') return { ok: false, reason: 'trial' };
+  }
+  const ordered = [...vs.filter((v) => v.kind === 'percent'), ...vs.filter((v) => v.kind === 'fixed')];
+  let cur = price;
+  const lines: { code: string; discount: number }[] = [];
+  for (const v of ordered) {
+    const { discount, final } = computeDiscount(cur, v.kind as 'percent' | 'fixed', v.value);
+    lines.push({ code: v.code, discount });
+    cur = final;
+  }
+  if (cur > 0 && cur < MIN_CHARGE) return { ok: false, reason: 'too_small' };
+  return { ok: true, discount: price - cur, final: cur, lines };
+}
 
 export function checkVoucher(v: Voucher, price: number, now: Date = new Date()): VoucherCheck {
   if (!v.active) return { ok: false, reason: 'inactive' };

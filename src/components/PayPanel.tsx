@@ -11,7 +11,7 @@ type View =
   | { kind: 'paid'; trialDays?: number }
   | { kind: 'expired' }
   | { kind: 'error'; msg: string };
-type Applied = { code: string; discount: number; final: number; trialDays: number | null };
+type Applied = { code: string; lines: { code: string; discount: number }[]; discount: number; final: number; trialDays: number | null };
 
 const rp = (n: number) => 'Rp ' + n.toLocaleString('id-ID');
 
@@ -44,7 +44,7 @@ export default function PayPanel({ price, listPrice, siteHref, initialVoucher, r
         setApplied(null);
         setVmsg(d.error || 'Voucher gagal dicek.');
       } else {
-        setApplied({ code: d.code, discount: d.discount, final: d.final, trialDays: d.trialDays ?? null });
+        setApplied({ code: d.code, lines: d.lines ?? [{ code: d.code, discount: d.discount }], discount: d.discount, final: d.final, trialDays: d.trialDays ?? null });
         setVmsg('');
       }
     } catch {
@@ -174,19 +174,19 @@ export default function PayPanel({ price, listPrice, siteHref, initialVoucher, r
       {v.kind === 'error' ? <p className="err" role="alert">{v.msg}</p> : null}
       {v.kind === 'expired' ? <p className="err" role="alert">Pembayaran sudah kedaluwarsa. Buat pembayaran baru untuk melanjutkan.</p> : null}
       <div className="fld">
-        <label htmlFor="voucher">Kode voucher (opsional)</label>
+        <label htmlFor="voucher">Kode voucher (opsional, boleh lebih dari satu)</label>
         <div className="row">
-          <input id="voucher" type="text" value={code} maxLength={30} autoComplete="off" autoCapitalize="characters" spellCheck={false} placeholder="Masukkan kode" onChange={(e) => { setCode(e.target.value.toUpperCase()); setApplied(null); setVmsg(''); }} />
+          <input id="voucher" type="text" value={code} maxLength={100} autoComplete="off" autoCapitalize="characters" spellCheck={false} placeholder="Contoh: KODE1, KODE2" onChange={(e) => { setCode(e.target.value.toUpperCase()); setApplied(null); setVmsg(''); }} />
           <button type="button" className="btn" disabled={checking || !code.trim()} onClick={() => apply(code)}>{checking ? 'Mengecek...' : 'Terapkan'}</button>
         </div>
         {vmsg ? <p className="okmsg" role="alert" style={{ color: '#8C1D18' }}>{vmsg}</p> : null}
-        {applied && !vmsg ? <p className="okmsg" role="status" style={{ color: '#128A4B' }}>Voucher {applied.code} terpasang.</p> : null}
+        {applied && !vmsg ? <p className="okmsg" role="status" style={{ color: '#128A4B' }}>{applied.lines.length > 1 ? `${applied.lines.length} voucher terpasang.` : `Voucher ${applied.code} terpasang.`}</p> : null}
         {code.trim() && !applied && !checking ? <p className="okmsg">Tekan Terapkan dulu, atau kosongkan kode untuk membayar harga penuh.</p> : null}
       </div>
       <dl className="sum">
         {listPrice > price ? <div><dt>Harga normal</dt><dd><s>{rp(listPrice)}</s></dd></div> : null}
         {listPrice > price ? <div className="disc"><dt>Diskon promo</dt><dd>-{rp(listPrice - price)}</dd></div> : null}
-        {applied && !trial ? <div className="disc"><dt>Voucher ({applied.code})</dt><dd>-{rp(applied.discount)}</dd></div> : null}
+        {applied && !trial ? applied.lines.map((l) => <div className="disc" key={l.code}><dt>Voucher ({l.code})</dt><dd>-{rp(l.discount)}</dd></div>) : null}
         {trial ? <div className="disc"><dt>Percobaan gratis ({applied!.code})</dt><dd>{trial} hari</dd></div> : null}
         <div className="tot"><dt>{trial ? 'Bayar hari ini' : 'Total'}</dt><dd>{rp(total)}</dd></div>
       </dl>

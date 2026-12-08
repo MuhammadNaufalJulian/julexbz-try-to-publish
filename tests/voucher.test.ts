@@ -80,3 +80,35 @@ test('parseNewVoucher: isian tidak valid ditolak', () => {
   ];
   for (const b of bad) assert.equal(parseNewVoucher(b).ok, false, JSON.stringify(b));
 });
+
+import { combineVouchers, parseCodes, MAX_CODES } from '../src/lib/voucher.ts';
+
+test('parseCodes: beberapa kode, kembar, kebanyakan, salah bentuk', () => {
+  assert.deepEqual(parseCodes('julexbz-2027, julexbz'), ['JULEXBZ-2027', 'JULEXBZ']);
+  assert.deepEqual(parseCodes('A1B + C2D'), ['A1B', 'C2D']);
+  assert.deepEqual(parseCodes(''), []);
+  assert.deepEqual(parseCodes(undefined), []);
+  assert.equal(parseCodes('ABC, abc'), null, 'kode kembar ditolak');
+  assert.equal(parseCodes('ABC DEF GHI JKL'), null, `maksimal ${MAX_CODES} kode`);
+  assert.equal(parseCodes('AB'), null);
+  assert.equal(parseCodes(5), null);
+});
+
+test('combineVouchers: 50% lalu potongan 25.000 dari 149.000', () => {
+  const pct: Voucher = { code: 'JULEXBZ-2027', kind: 'percent', value: 50, maxUses: null, used: 0, expiresAt: null, active: true };
+  const fix: Voucher = { code: 'JULEXBZ', kind: 'fixed', value: 25000, maxUses: null, used: 0, expiresAt: null, active: true };
+  const r = combineVouchers([fix, pct], 149000);
+  assert.deepEqual(r, { ok: true, discount: 99500, final: 49500, lines: [{ code: 'JULEXBZ-2027', discount: 74500 }, { code: 'JULEXBZ', discount: 25000 }] });
+  // dua persen berurutan: 50% + 50% = 75%, bukan 100%
+  const r2 = combineVouchers([pct, { ...pct, code: 'HALF2' }], 149000);
+  assert.deepEqual(r2.ok && r2.final, 37250);
+});
+
+test('combineVouchers: percobaan, nonaktif, dan sisa terlalu kecil ditolak', () => {
+  const pct: Voucher = { code: 'AAA', kind: 'percent', value: 50, maxUses: null, used: 0, expiresAt: null, active: true };
+  assert.deepEqual(combineVouchers([pct, { ...pct, code: 'TRI', kind: 'trial', value: 7 }], 149000), { ok: false, reason: 'trial' });
+  assert.deepEqual(combineVouchers([pct, { ...pct, code: 'OFF', active: false }], 149000), { ok: false, reason: 'status' });
+  assert.deepEqual(combineVouchers([pct, { ...pct, code: 'BIG', kind: 'fixed', value: 74000 }], 149000), { ok: false, reason: 'too_small' });
+  const free = combineVouchers([pct, { ...pct, code: 'FREE', value: 100 }], 149000);
+  assert.deepEqual(free.ok && free.final, 0);
+});

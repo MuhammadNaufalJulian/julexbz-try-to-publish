@@ -27,7 +27,7 @@ export function buildReceipt(d: ReceiptData, root: string = 'https://julexbz.com
     ['Item', 'Situs + Kartu Digital, 12 bulan'],
     ['Situs', d.slug],
   ];
-  if (d.voucherCode && d.discount > 0) rows.push(['Voucher', `${d.voucherCode} (-${rupiah(d.discount)})`]);
+  if (d.voucherCode && d.discount > 0) rows.push(['Voucher', `${d.voucherCode.split(',').join(', ')} (-${rupiah(d.discount)})`]);
   rows.push(['Total dibayar', rupiah(d.amount)]);
   if (d.expiresAt) rows.push(['Aktif sampai', fmtDate(d.expiresAt)]);
 

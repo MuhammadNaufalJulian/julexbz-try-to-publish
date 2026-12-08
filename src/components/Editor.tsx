@@ -8,6 +8,7 @@ import { THEMES } from '@/lib/themes';
 import { LIMITS, CV_STYLES, type Content } from '@/lib/content';
 import { TEMPLATES, templateMeta, type TemplateGroup } from '@/lib/templates';
 import { hasStarter, applyStarter } from '@/lib/professions';
+import { seoChecks } from '@/lib/seo';
 import { PLATFORMS, platformFor } from '@/lib/social';
 
 type Props = {
@@ -226,6 +227,7 @@ export default function Editor({ initial, slug: initialSlug, plan, publicUrl, ro
           </a>
           <span className="pill">{plan}</span>
           {admin ? <a className="btn" href="/admin/voucher">Voucher</a> : null}
+          {admin ? <a className="btn" href="/admin/performa">Performa</a> : null}
           {live ? <a className="btn" href={livePublicUrl} target="_blank" rel="noopener noreferrer">Buka situs</a> : null}
           <button type="button" className="btn primary" disabled={!dirty || saving} onClick={save}>Simpan</button>
           <form action={logout}>
@@ -439,6 +441,15 @@ export default function Editor({ initial, slug: initialSlug, plan, publicUrl, ro
 
             {tab === 'bagikan' && (
               <>
+                <div className="fld">
+                  <label>Muncul di Google</label>
+                  <ul className="note" style={{ listStyle: 'none', padding: 0, display: 'grid', gap: 6 }}>
+                    {seoChecks(c, slug).map((k) => (
+                      <li key={k.text}>{k.ok ? '✅' : '⬜'} {k.text}</li>
+                    ))}
+                  </ul>
+                  <p className="note">Situsmu otomatis memuat namamu di judul, data terstruktur, dan peta situs. Google butuh beberapa hari sampai minggu untuk mengindeks situs baru, dan peringkat pertama tidak bisa dijamin, terutama kalau banyak orang lain bernama sama.</p>
+                </div>
                 <div className="fld">
                   <label>Tautan kartu</label>
                   <div className="linkrow">

@@ -103,7 +103,7 @@ export default function PromoPopup({ href, promo, price, was, current, theme, au
       <div className="promo-act">
         {promo ? (
           <>
-            <a className="btn primary" href="/daftar" onClick={() => { rememberPromo(promo.code); close(); }}>Ambil: {headline(promo)}</a>
+            <a className="btn primary" href="/daftar" data-track="popup-ambil-promo" onClick={() => { rememberPromo(promo.code); close(); }}>Ambil: {headline(promo)}</a>
             <a className="btn" href={href} onClick={close}>Lihat paket</a>
           </>
         ) : (

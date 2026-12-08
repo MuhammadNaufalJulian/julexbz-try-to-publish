@@ -16,7 +16,7 @@ export default function Marketing() {
             <Link className="mk-logo" href="/mulai">julexbz.com</Link>
             <div className="mk-actions">
               <Link className="btn" href="/masuk">Masuk</Link>
-              <Link className="btn primary" href="/daftar">Daftar</Link>
+              <Link className="btn primary" href="/daftar" data-track="nav-daftar">Daftar</Link>
             </div>
           </nav>
 
@@ -26,8 +26,8 @@ export default function Marketing() {
               <h1 className="name">Kartu nama digitalmu, jadi situs.</h1>
               <p className="tagline">Satu alamat <span className="mono">namamu.{ROOT_DOMAIN}</span> berisi kartu 3D yang bisa ditarik dan dibalik, lengkap dengan proyek, pengalaman, dan kontakmu. Edit kapan saja dari dashboard.</p>
               <div className="cta">
-                <Link className="btn primary lg" href="/daftar">Buat situsku</Link>
-                <Link className="btn lg" href="#harga">Lihat paket</Link>
+                <Link className="btn primary lg" href="/daftar" data-track="cta-buat-situsku">Buat situsku</Link>
+                <Link className="btn lg" href="#harga" data-track="cta-lihat-paket">Lihat paket</Link>
               </div>
               <p className="hint">Coba tarik kartu di samping.</p>
             </div>

@@ -182,3 +182,32 @@ create table if not exists renewal_reminders (
   sent_at timestamptz not null default now(),
   primary key (site_id, expires_at, days_before)
 );
+
+-- split
+
+-- Kunjungan dan klik, dicatat sendiri (tanpa cookie, tanpa menyimpan IP). visitor = hash harian acak, bukan identitas.
+create table if not exists pageviews (
+  id bigserial primary key,
+  at timestamptz not null default now(),
+  host text not null,
+  slug text,
+  path text not null,
+  kind text not null default 'view',
+  label text,
+  ref text,
+  entry boolean not null default false,
+  device text,
+  visitor text not null
+);
+
+-- split
+
+create index if not exists pageviews_at_idx on pageviews(at desc);
+
+-- split
+
+create index if not exists pageviews_slug_idx on pageviews(slug, at desc);
+
+-- split
+
+create index if not exists pageviews_visitor_idx on pageviews(visitor, at desc);

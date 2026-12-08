@@ -1,6 +1,6 @@
 import { q } from './db';
 import { PRO } from './plans';
-import { checkVoucher, normalizeCode, type Voucher } from './voucher';
+import { checkVoucher, combineVouchers, parseCodes, type Voucher } from './voucher';
 import { isRefCode } from './referralCore';
 import { referralDiscount } from './referral';
 
@@ -15,7 +15,7 @@ export async function getVoucher(code: string): Promise<Voucher | null> {
 
 // Satu pengguna hanya boleh memakai satu voucher sekali (dihitung dari pesanan yang sudah lunas).
 export async function userUsedVoucher(userId: string, code: string): Promise<boolean> {
-  const rows = await q(`select 1 from orders where user_id = $1 and voucher_code = $2 and status = 'paid' limit 1`, [userId, code]);
+  const rows = await q(`select 1 from orders where user_id = $1 and $2 = any(string_to_array(voucher_code, ',')) and status = 'paid' limit 1`, [userId, code]);
   return rows.length > 0;
 }
 
@@ -29,26 +29,41 @@ async function trialNotAllowed(userId: string): Promise<boolean> {
   return pro.length > 0;
 }
 
-export type Quote = { ok: true; code: string | null; price: number; discount: number; final: number; trialDays: number | null } | { ok: false; error: string };
+export type Quote =
+  | { ok: true; code: string | null; codes: string[]; lines: { code: string; discount: number }[]; price: number; discount: number; final: number; trialDays: number | null }
+  | { ok: false; error: string };
 
 // Hitung harga akhir. Tanpa kode: harga penuh. Semua alasan penolakan dijawab sama agar kode tidak bisa ditebak.
+// Sampai 3 kode boleh dipakai bersamaan. Kode referral dan voucher percobaan hanya boleh dipakai sendirian.
+// `code` adalah semua kode digabung koma (disimpan di kolom orders.voucher_code).
 export async function quote(userId: string, raw: unknown): Promise<Quote> {
   const price = PRO.amount;
-  if (raw === undefined || raw === null || (typeof raw === 'string' && raw.trim() === '')) return { ok: true, code: null, price, discount: 0, final: price, trialDays: null };
-  const code = normalizeCode(raw);
-  if (!code) return { ok: false, error: VOUCHER_ERROR };
+  const codes = parseCodes(raw);
+  if (codes === null) return { ok: false, error: VOUCHER_ERROR };
+  if (codes.length === 0) return { ok: true, code: null, codes: [], lines: [], price, discount: 0, final: price, trialDays: null };
+  const joined = codes.join(',');
   // Kode referral milik pengguna lain: diskon tetap, bukan dari tabel voucher.
-  if (isRefCode(code)) {
-    const d = await referralDiscount(userId, code, price).catch(() => null);
-    return d ? { ok: true, code, price, discount: d.discount, final: d.final, trialDays: null } : { ok: false, error: VOUCHER_ERROR };
+  if (codes.some(isRefCode)) {
+    if (codes.length > 1) return { ok: false, error: VOUCHER_ERROR };
+    const d = await referralDiscount(userId, codes[0], price).catch(() => null);
+    return d ? { ok: true, code: joined, codes, lines: [{ code: codes[0], discount: d.discount }], price, discount: d.discount, final: d.final, trialDays: null } : { ok: false, error: VOUCHER_ERROR };
   }
-  const v = await getVoucher(code);
-  if (!v) return { ok: false, error: VOUCHER_ERROR };
-  const chk = checkVoucher(v, price);
-  if (!chk.ok) return { ok: false, error: VOUCHER_ERROR };
-  if (await userUsedVoucher(userId, code)) return { ok: false, error: VOUCHER_ERROR };
-  if (chk.trialDays && (await trialNotAllowed(userId))) return { ok: false, error: VOUCHER_ERROR };
-  return { ok: true, code, price, discount: chk.discount, final: chk.final, trialDays: chk.trialDays ?? null };
+  const vs: Voucher[] = [];
+  for (const c of codes) {
+    const v = await getVoucher(c);
+    if (!v) return { ok: false, error: VOUCHER_ERROR };
+    if (await userUsedVoucher(userId, c)) return { ok: false, error: VOUCHER_ERROR };
+    vs.push(v);
+  }
+  if (vs.length === 1) {
+    const chk = checkVoucher(vs[0], price);
+    if (!chk.ok) return { ok: false, error: VOUCHER_ERROR };
+    if (chk.trialDays && (await trialNotAllowed(userId))) return { ok: false, error: VOUCHER_ERROR };
+    return { ok: true, code: joined, codes, lines: [{ code: codes[0], discount: chk.discount }], price, discount: chk.discount, final: chk.final, trialDays: chk.trialDays ?? null };
+  }
+  const cb = combineVouchers(vs, price);
+  if (!cb.ok) return { ok: false, error: VOUCHER_ERROR };
+  return { ok: true, code: joined, codes, lines: cb.lines, price, discount: cb.discount, final: cb.final, trialDays: null };
 }
 
 // ---------- admin ----------

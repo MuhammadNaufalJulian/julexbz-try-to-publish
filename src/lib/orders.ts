@@ -52,7 +52,7 @@ export const SETTLE_SQL = `
     update orders set status = 'paid', paid_at = now() where id = $1 and status <> 'paid' returning site_id, plan, voucher_code
   ),
   v as (
-    update vouchers set used = used + 1 where code = (select voucher_code from o) returning 1
+    update vouchers set used = used + 1 where code = any(string_to_array((select voucher_code from o), ',')) returning 1
   )
   update sites s set plan = o.plan, published = true,
     plan_expires_at = case when o.plan = 'trial' then now() + make_interval(days => $3)
