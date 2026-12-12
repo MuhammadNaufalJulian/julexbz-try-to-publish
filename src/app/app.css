@@ -67,11 +67,41 @@
 .perf .empty{font-size:14px;opacity:.6}
 .perf .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 
-/* Tawaran di popup beranda: tangga harga */
-.promo-ladder{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
-.promo-ladder li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;border:1.5px solid #EADCCB;background:#fff;font-size:14px;color:#2B2118}
-.promo-ladder li small{display:block;font-size:12px;opacity:.7}
-.promo-ladder .was-row b{text-decoration:line-through;opacity:.55}
-.promo-ladder .go-row{border-color:#E8760F}.promo-ladder .go-row b{color:#C2570A}
-.promo-ladder .final-row{background:#E8760F;border-color:#E8760F;color:#1B1206}.promo-ladder .final-row small{opacity:.8}
-.promo-ladder b{font-size:17px;white-space:nowrap}
+/* Popup promo beranda: modal di tengah, palet oranye */
+.promo-host .promo-backdrop{position:fixed;inset:0;z-index:59;background:rgba(27,14,0,.5);animation:promo-fade .25s ease-out both}
+.promo-host .promo{left:50%;right:auto;top:50%;bottom:auto;margin:0;transform:translate(-50%,-50%);width:min(calc(100vw - 2rem),29rem);max-width:none;padding:0;display:flex;flex-direction:column;overflow:hidden;border:0;border-radius:22px;background:#FFFBF5;color:#2B2118;box-shadow:0 30px 80px rgba(0,0,0,.45);max-height:calc(100vh - 2rem);max-height:calc(100dvh - 2rem);animation:promo-pop .38s cubic-bezier(.2,1.15,.3,1) both;outline:none}
+@keyframes promo-fade{from{opacity:0}to{opacity:1}}
+@keyframes promo-pop{from{opacity:0;transform:translate(-50%,-46%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.promo-host .promo-head{position:relative;padding:20px 52px 16px 20px;background:linear-gradient(135deg,#FF9A3C,#E8760F);color:#1B1206}
+.promo-host .promo-badge{display:inline-block;padding:4px 12px;border-radius:999px;background:#1B1206;color:#FFD9B0;font:800 .72rem Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.promo-host .promo h2{margin:10px 0 0;font:800 1.45rem/1.15 "Inter Display",Inter,system-ui,sans-serif;letter-spacing:-.02em;color:#1B1206}
+.promo-host .promo-x{top:12px;right:12px;width:2.4rem;height:2.4rem;background:rgba(27,18,6,.14);color:#1B1206}
+.promo-host .promo-x:hover{background:rgba(27,18,6,.26);color:#1B1206}
+.promo-host .promo-body{padding:16px 20px 6px;overflow-y:auto;flex:1 1 auto;min-height:0}
+.promo-host .promo p{color:#5A4A3A}
+.promo-host .promo .promo-offer{margin:0 0 12px;padding:10px 12px;border:1.5px dashed #E8760F;border-radius:12px;background:#FFF1E1;color:#2B2118}
+.promo-host .promo .promo-offer strong{color:#B54D05}
+.promo-host .promo-desc{margin:12px 0 10px !important;font-size:.9rem;line-height:1.5}
+.promo-host .promo-try{margin:0 0 8px !important;font-weight:700;font-size:.85rem;color:#2B2118 !important}
+.promo-host .promo-tpls{margin-bottom:10px}
+.promo-host .promo-tpls li{color:#5A4A3A}
+.promo-host .promo-tpl{border-radius:8px}
+.promo-host .promo-tpls button[aria-pressed="true"] .promo-tpl{outline:2px solid #E8760F;outline-offset:-2px}
+.promo-host .promo-sw{color:#5A4A3A}
+.promo-host .promo-sw button[aria-pressed="true"]{box-shadow:0 0 0 2px #E8760F}
+.promo-host .promo-hint{color:#5A4A3A !important}
+.promo-host .promo-link{color:#B54D05}
+.promo-host .promo-ladder{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.promo-host .promo-ladder li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;border:1.5px solid #EADCCB;background:#fff;font-size:.92rem;font-weight:700;color:#2B2118}
+.promo-host .promo-ladder li small{display:block;margin-top:2px;font-size:.74rem;font-weight:500;color:#6B5A49}
+.promo-host .promo-ladder .was-row b{text-decoration:line-through;color:#8A7968}
+.promo-host .promo-ladder .go-row{border-color:#E8760F}.promo-host .promo-ladder .go-row b{color:#B54D05}
+.promo-host .promo-ladder .final-row{background:#E8760F;border-color:#E8760F;color:#1B1206;box-shadow:0 10px 26px rgba(232,118,15,.35)}
+.promo-host .promo-ladder .final-row small{color:#3A2208}.promo-host .promo-ladder .final-row b{font-size:1.45rem;color:#1B1206}
+.promo-host .promo-ladder b{font-size:1.05rem;white-space:nowrap}
+.promo-host .promo-foot{padding:12px 20px 16px;border-top:1px solid #EADCCB;background:#FFFBF5;flex:none}
+.promo-host .promo .btn{background:#fff;color:#2B2118;border:1.5px solid #E2D2BE;font-weight:700}
+.promo-host .promo .btn.primary{background:#E8760F;border-color:#E8760F;color:#1B1206;font-weight:800}
+.promo-host .promo .btn.primary:hover{background:#FF8A1F}
+.promo-host .show-pill{border-color:#E8760F;color:#2B2118}
+@media (prefers-reduced-motion:reduce){.promo-host .promo,.promo-host .promo-backdrop{animation:none}.promo-host .promo{transform:translate(-50%,-50%)}}
