@@ -6,7 +6,9 @@ import { TEMPLATES } from '@/lib/templates';
 import { THEMES } from '@/lib/themes';
 
 const DELAY_MS = 3000;
-export type PromoOffer = { code: string; kind: 'percent' | 'fixed' | 'trial'; value: number };
+export type PromoOffer = { code: string; kind: 'percent' | 'fixed' | 'trial'; value: number; final?: number | null };
+export const rp = (n: number) => 'Rp' + n.toLocaleString('id-ID');
+
 
 // Kode unggulan disimpan di cookie 1 jam supaya terbawa lewat daftar, buat situs, sampai halaman bayar.
 function rememberPromo(code: string) {
@@ -76,6 +78,13 @@ export default function PromoPopup({ href, promo, price, was, current, theme, au
             : ' khusus yang daftar lewat tombol di bawah.'}
         </p>
       ) : null}
+      <ul className="promo-ladder" aria-label="Harga dan promo">
+        <li className="was-row"><span>Harga normal<small>per tahun</small></span><b>{was}</b></li>
+        <li className="go-row"><span>Diskon Grand Opening<small>hemat 50%</small></span><b>{price.replace(' / tahun', '')}</b></li>
+        {promo && promo.kind !== 'trial' && promo.final != null ? (
+          <li className="final-row"><span>Pakai kode {promo.code}<small>{headline(promo)}, otomatis saat daftar lewat tombol di bawah</small></span><b>{rp(promo.final)}</b></li>
+        ) : null}
+      </ul>
       <ul className="promo-tpls" aria-label="Template yang tersedia">
         {TEMPLATES.map((t) => (
           <li key={t.id}>

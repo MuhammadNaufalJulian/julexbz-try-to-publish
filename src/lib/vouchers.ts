@@ -123,7 +123,7 @@ export async function setFeatured(code: string | null): Promise<boolean> {
 }
 
 // Isi popup beranda. Hanya voucher unggulan yang masih berlaku. Kode ini memang dibuka untuk umum, jadi pilih dengan sadar.
-export type Promo = { code: string; kind: Voucher['kind']; value: number };
+export type Promo = { code: string; kind: Voucher['kind']; value: number; final: number | null };
 
 export async function getFeaturedPromo(): Promise<Promo | null> {
   try {
@@ -131,8 +131,10 @@ export async function getFeaturedPromo(): Promise<Promo | null> {
     const r = rows[0];
     if (!r) return null;
     const v: Voucher = { code: r.code, kind: r.kind as Voucher['kind'], value: r.value, maxUses: r.max_uses, used: r.used, expiresAt: r.expires_at ? new Date(r.expires_at) : null, active: r.active };
-    // Harga dasar hanya untuk uji kelayakan (sisa terlalu kecil ditolak), bukan untuk ditampilkan.
-    return checkVoucher(v, PRO.amount).ok ? { code: v.code, kind: v.kind, value: v.value } : null;
+    const chk = checkVoucher(v, PRO.amount);
+    if (!chk.ok) return null;
+    // Harga setelah voucher dipakai sendirian pada harga paket sekarang (null untuk voucher percobaan).
+    return { code: v.code, kind: v.kind, value: v.value, final: v.kind === 'trial' ? null : chk.final };
   } catch {
     // Kolom belum ada (migrasi belum dijalankan) atau database sibuk: beranda tetap tampil tanpa tawaran.
     return null;

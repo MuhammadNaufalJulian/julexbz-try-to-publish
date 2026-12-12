@@ -66,3 +66,12 @@
 .perf th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;opacity:.7;background:#FFF7EE}.perf .r{text-align:right}
 .perf .empty{font-size:14px;opacity:.6}
 .perf .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+
+/* Tawaran di popup beranda: tangga harga */
+.promo-ladder{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.promo-ladder li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;border:1.5px solid #EADCCB;background:#fff;font-size:14px;color:#2B2118}
+.promo-ladder li small{display:block;font-size:12px;opacity:.7}
+.promo-ladder .was-row b{text-decoration:line-through;opacity:.55}
+.promo-ladder .go-row{border-color:#E8760F}.promo-ladder .go-row b{color:#C2570A}
+.promo-ladder .final-row{background:#E8760F;border-color:#E8760F;color:#1B1206}.promo-ladder .final-row small{opacity:.8}
+.promo-ladder b{font-size:17px;white-space:nowrap}
