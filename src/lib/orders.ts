@@ -87,3 +87,24 @@ export async function syncOrder(o: Order): Promise<OrderStatus> {
   if (st.status === 'expired' || st.status === 'failed') await markStatus(o.id, st.status);
   return st.status;
 }
+
+// Pesanan yang masih "menunggu" bisa saja sudah dibayar tetapi notifikasi Midtrans belum sampai (atau belum didaftarkan).
+// Halaman Performa memanggil ini supaya angka penjualan mengikuti status asli di Midtrans. Aman diulang dan tidak pernah melempar error.
+export async function reconcilePending(limit = 20): Promise<number> {
+  try {
+    const rows = await q<{ id: string }>(
+      `select id from orders where status = 'pending' and amount > 0 and created_at > now() - interval '3 days' order by created_at desc limit $1`,
+      [limit],
+    );
+    const res = await Promise.allSettled(
+      rows.map(async (r) => {
+        const o = await getOrder(r.id);
+        return o ? syncOrder(o) : 'pending';
+      }),
+    );
+    return res.filter((x) => x.status === 'fulfilled' && x.value === 'paid').length;
+  } catch (e) {
+    console.error('Gagal mencocokkan pesanan tertunda', e);
+    return 0;
+  }
+}

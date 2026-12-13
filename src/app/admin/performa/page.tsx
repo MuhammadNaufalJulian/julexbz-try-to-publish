@@ -1,6 +1,9 @@
 import { notFound } from 'next/navigation';
 import { auth } from '@/auth';
 import { isAdminEmail, MODE } from '@/lib/config';
+import AdminFrame from '@/components/AdminFrame';
+import AutoRefresh from '@/components/AutoRefresh';
+import { reconcilePending } from '@/lib/orders';
 import { getStats, parseRange, RANGES, type Day } from '@/lib/stats';
 
 export const dynamic = 'force-dynamic';
@@ -37,21 +40,21 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const session = await auth();
   if (!session?.user?.id || !isAdminEmail(session.user.email) || MODE === 'single') notFound();
   const days = parseRange((await searchParams).hari);
+  await reconcilePending();
   const s = await getStats(days);
+  const at = new Date().toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit' }).replace(/\./g, ':');
   const since = s.trackingSince ? new Date(s.trackingSince).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : null;
 
   return (
-    <div className="site" data-template="klasik" data-theme="cobalt">
-      <div className="pad">
-        <main className="wrap perf">
+    <AdminFrame active="performa">
+        <div className="perf">
           <div className="perf-top">
-            <a href="/dashboard" className="btn sm">Kembali ke dashboard</a>
-            <a href="/admin/voucher" className="btn sm">Voucher</a>
             <nav className="perf-range" aria-label="Rentang waktu">
               {RANGES.map((r) => <a key={r} href={`?hari=${r}`} className={r === days ? 'on' : ''} aria-current={r === days ? 'true' : undefined}>{r} hari</a>)}
             </nav>
           </div>
           <h1>Performa julexbz.com</h1>
+          <AutoRefresh at={at} />
           <p className="note">Rentang: {days} hari terakhir, zona waktu Jakarta. Angka penjualan dan pengguna dari database pesanan. Angka kunjungan dan klik{since ? ` dicatat sejak ${since}` : ' belum ada (belum ada kunjungan tercatat)'}; tidak ada data sebelum fitur ini dipasang. Kunjungan dari bot, pengguna dengan Do Not Track, dan sebagian pemblokir iklan tidak terhitung, jadi angka sebenarnya bisa sedikit lebih tinggi.</p>
 
           <section>
@@ -112,8 +115,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
             <h3>Klik</h3>
             <Table head={['Jenis', 'Tujuan atau tombol', 'Klik']} rows={s.clicks.map((r) => [r.kind === 'out' ? 'Tautan keluar' : 'Tombol', r.label, num(r.n)])} />
           </section>
-        </main>
-      </div>
-    </div>
+        </div>
+    </AdminFrame>
   );
 }
