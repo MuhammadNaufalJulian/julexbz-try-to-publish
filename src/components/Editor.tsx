@@ -228,6 +228,7 @@ export default function Editor({ initial, slug: initialSlug, plan, publicUrl, ro
           <span className="pill">{plan}</span>
           {admin ? <a className="btn" href="/admin/voucher">Voucher</a> : null}
           {admin ? <a className="btn" href="/admin/performa">Performa</a> : null}
+          {admin ? <a className="btn" href="/admin/situs">Situs</a> : null}
           {live ? <a className="btn" href={livePublicUrl} target="_blank" rel="noopener noreferrer">Buka situs</a> : null}
           <button type="button" className="btn primary" disabled={!dirty || saving} onClick={save}>Simpan</button>
           <form action={logout}>

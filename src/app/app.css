@@ -152,3 +152,10 @@
 .jxadm .btn[aria-pressed="true"]{background:var(--or-l);border-color:var(--or);color:var(--accent)}
 .jxadm .perf .card{background:#fff}
 @media (max-width:640px){.jxadm .adm-nav{margin-left:0;width:100%}}
+.jxadm .tw{overflow-x:auto;border-radius:12px}
+.jxadm .perf .sub{display:block;margin-top:2px;font:400 .76rem var(--body);color:var(--muted)}
+.jxadm .perf td a{color:var(--accent);text-decoration:none}
+.jxadm .st-pill{display:inline-block;padding:.18rem .6rem;border-radius:999px;font:700 .74rem var(--body);border:1.5px solid #E5D5C3;background:#fff;color:#5A4A3A}
+.jxadm .st-pill.ok{background:var(--or);border-color:var(--or);color:#1B1206}
+.jxadm .st-pill.try{background:var(--or-l);border-color:var(--or);color:var(--accent)}
+.jxadm .st-pill.off{background:#FDECEA;border-color:#F3C4C0;color:#B3261E}
