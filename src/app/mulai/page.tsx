@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import Marketing from '@/components/Marketing';
+import PaketPoster from '@/components/PaketPoster';
 
 export const metadata: Metadata = {
-  title: 'julexbz.com | Kartu nama digital 3D',
-  description: 'Bikin situs pribadi berbentuk kartu nama digital 3D di alamat namamu.julexbz.com. Edit kapan saja dari dashboard.',
+  title: 'Paket Situs + Kartu Digital | julexbz.com',
+  description: 'Semua yang kamu dapat saat berlangganan: situs pribadi, kartu 3D, CV PDF, template, dashboard edit, dan terbit otomatis setelah bayar.',
 };
 
 export default function Page() {
-  return <Marketing />;
+  return <PaketPoster />;
 }
