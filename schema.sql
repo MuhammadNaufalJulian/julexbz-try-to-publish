@@ -211,3 +211,27 @@ create index if not exists pageviews_slug_idx on pageviews(slug, at desc);
 -- split
 
 create index if not exists pageviews_visitor_idx on pageviews(visitor, at desc);
+
+-- split
+
+-- Antrean persetujuan: hal yang harus disetujui pemilik sebelum dijalankan (misalnya email pengingat ke pelanggan).
+create table if not exists approvals (
+  id uuid primary key default gen_random_uuid(),
+  kind text not null,
+  title text not null,
+  summary text not null default '',
+  payload jsonb not null default '{}'::jsonb,
+  status text not null default 'pending',
+  result text,
+  created_at timestamptz not null default now(),
+  decided_at timestamptz
+);
+
+-- split
+
+create index if not exists approvals_status_idx on approvals (status, created_at desc);
+
+-- split
+
+-- Pesanan yang sudah masuk daftar pengingat checkout, supaya tidak diajukan dua kali.
+alter table orders add column if not exists reminder_asked_at timestamptz;

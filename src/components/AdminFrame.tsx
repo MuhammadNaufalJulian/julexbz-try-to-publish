@@ -4,11 +4,12 @@ import Link from 'next/link';
 const NAV = [
   { id: 'dashboard', href: '/dashboard', label: 'Dashboard' },
   { id: 'performa', href: '/admin/performa', label: 'Performa' },
+  { id: 'persetujuan', href: '/admin/persetujuan', label: 'Persetujuan' },
   { id: 'situs', href: '/admin/situs', label: 'Situs' },
   { id: 'voucher', href: '/admin/voucher', label: 'Voucher' },
 ] as const;
 
-export default function AdminFrame({ active, children }: { active: 'performa' | 'voucher' | 'situs'; children: React.ReactNode }) {
+export default function AdminFrame({ active, children }: { active: 'performa' | 'voucher' | 'situs' | 'persetujuan'; children: React.ReactNode }) {
   return (
     <div className="jxauth jxadm">
       <div className="ribbon" aria-hidden="true" />

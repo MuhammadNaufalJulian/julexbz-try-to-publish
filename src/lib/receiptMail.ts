@@ -37,10 +37,10 @@ export function buildReceipt(d: ReceiptData, root: string = 'https://julexbz.com
   const hi = d.name ? `Halo ${esc(d.name)},` : 'Halo,';
   const html = layout(
     'Pembayaran berhasil',
-    `<p>${hi} terima kasih. Pembayaranmu sudah kami terima dan situsmu aktif.</p>${table}<p style="font-size:13px;color:#666">Simpan email ini sebagai bukti pembayaran. Butuh bantuan atau refund? Hubungi ${esc(help)} dan sebutkan nomor pesanan.</p>`,
+    `<p>${hi} terima kasih. Pembayaranmu sudah kami terima dan situsmu aktif.</p>${table}<p style="margin:18px 0 6px"><b>Langkah berikutnya</b></p><ol style="font-size:14px;color:#333;padding-left:18px;margin:0"><li>Lengkapi foto, profesi, dan bagian Tentang di dashboard.</li><li>Cek daftar "Muncul di Google" di tab Bagikan, lalu pasang tautan situsmu di bio Instagram dan LinkedIn.</li><li>Unduh CV PDF dan bagikan kartu 3D-mu.</li></ol><p style="font-size:13px;color:#666;margin-top:18px">Simpan email ini sebagai bukti pembayaran. Butuh bantuan atau refund? Hubungi ${esc(help)} dan sebutkan nomor pesanan.</p>`,
     { href: `${root.replace(/\/$/, '')}/dashboard`, label: 'Buka dashboard' },
   );
-  const text = `${d.name ? `Halo ${d.name},` : 'Halo,'} pembayaranmu berhasil dan situsmu aktif.\n\n${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\nSimpan email ini sebagai bukti pembayaran. Bantuan: ${help}`;
+  const text = `${d.name ? `Halo ${d.name},` : 'Halo,'} pembayaranmu berhasil dan situsmu aktif.\n\n${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\nLangkah berikutnya: lengkapi foto, profesi, dan Tentang di dashboard; cek daftar "Muncul di Google" di tab Bagikan; pasang tautan situsmu di bio Instagram dan LinkedIn.\n\nSimpan email ini sebagai bukti pembayaran. Bantuan: ${help}`;
   return { subject: `Bukti pembayaran ${d.orderId}`, html, text };
 }
 
