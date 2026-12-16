@@ -235,3 +235,8 @@ create index if not exists approvals_status_idx on approvals (status, created_at
 
 -- Pesanan yang sudah masuk daftar pengingat checkout, supaya tidak diajukan dua kali.
 alter table orders add column if not exists reminder_asked_at timestamptz;
+
+-- split
+
+-- Pelanggan yang tidak mau namanya (disamarkan) tampil di notifikasi "baru berlangganan" di beranda.
+alter table users add column if not exists hide_proof boolean not null default false;

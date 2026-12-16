@@ -6,6 +6,8 @@ import Editor from '@/components/Editor';
 import ClaimSite from '@/components/ClaimSite';
 import ReferralCard from '@/components/ReferralCard';
 import { getReferralInfo } from '@/lib/referral';
+import { getHideProof } from '@/lib/proof';
+import ProofToggle from '@/components/ProofToggle';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Dashboard | julexbz.com', robots: { index: false } };
@@ -23,6 +25,8 @@ export default async function Page() {
   const proActive = MODE !== 'single' && site.plan === 'pro' && site.published && site.planExpiresAt !== null;
   const info = proActive ? await getReferralInfo(user.id) : null;
 
+  const hideProof = MODE !== 'single' ? await getHideProof(user.id) : false;
+
   return (
     <Editor
       initial={site.content}
@@ -35,6 +39,7 @@ export default async function Page() {
       live={site.published}
       expiresAt={site.planExpiresAt}
       admin={MODE !== 'single' && isAdminEmail(user.email)}
+      proof={MODE !== 'single' ? <ProofToggle initialHide={hideProof} /> : null}
       referral={info ? <ReferralCard info={info} rootUrl={rootUrl} /> : null}
     />
   );

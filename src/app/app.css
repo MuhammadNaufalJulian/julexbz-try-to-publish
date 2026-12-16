@@ -164,3 +164,16 @@
 .jxadm .apv.done li{border-color:#EFE6DA;background:#FFFBF5}
 .jxadm .apv .sub{display:block;font:400 .82rem var(--body);color:var(--muted)}
 .jxadm .apv-act{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+
+.jxadm .adm-search{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 1rem}
+.jxadm .adm-search input{flex:1 1 16rem;min-height:2.7rem;padding:0 .9rem;border:1.5px solid #D9D3CB;border-radius:10px;background:#fff;font:500 .95rem var(--body)}
+.jxadm .adm-search input:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 3px var(--or-m)}
+
+/* Notifikasi pelanggan baru */
+.proof{position:fixed;left:14px;bottom:14px;z-index:40;display:flex;align-items:center;gap:10px;max-width:min(320px,calc(100vw - 28px));padding:10px 12px;border-radius:14px;background:#fff;color:#1B1206;border:1px solid #FBD9B5;box-shadow:0 8px 24px rgba(27,18,6,.18);font:14px/1.35 system-ui,sans-serif;animation:proofin .35s ease}
+.proof small{display:block;color:#6b5d4d;font-size:12px}
+.proof-dot{width:9px;height:9px;border-radius:50%;background:#128A4B;flex:none}
+.proof button{margin-left:auto;border:0;background:none;color:#6b5d4d;font-size:20px;line-height:1;cursor:pointer;padding:2px 4px}
+@keyframes proofin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-color-scheme:dark){.proof{background:#2A1B0D;color:#FFF7EE;border-color:#5A3513}.proof small,.proof button{color:#d8c7b3}}
+.proof-toggle{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;margin:10px 0}

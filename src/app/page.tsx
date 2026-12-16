@@ -6,6 +6,7 @@ import { homeSite, rootUrl } from '@/lib/home';
 import { shareMetadata, personJsonLd } from '@/lib/meta';
 import { PRO, rupiah } from '@/lib/plans';
 import { getFeaturedPromo } from '@/lib/vouchers';
+import { recentBuyers } from '@/lib/proof';
 import SiteView from '@/components/SiteView';
 import HomeShowcase from '@/components/HomeShowcase';
 
@@ -29,11 +30,11 @@ export default async function Page() {
     return <SiteView content={site.content} plan={site.plan} rootUrl={rootUrl()} />;
   }
 
-  const [site, promo] = await Promise.all([homeSite(), getFeaturedPromo()]);
+  const [site, promo, buyers] = await Promise.all([homeSite(), getFeaturedPromo(), recentBuyers()]);
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJsonLd(site, rootUrl()) }} />
-      <HomeShowcase content={site.content} rootUrl={rootUrl()} promo={promo} href="/mulai" price={`${rupiah(PRO.amount)} / tahun`} was={rupiah(PRO.listAmount)} />
+      <HomeShowcase content={site.content} rootUrl={rootUrl()} promo={promo} buyers={buyers} href="/mulai" price={`${rupiah(PRO.amount)} / tahun`} was={rupiah(PRO.listAmount)} />
     </>
   );
 }

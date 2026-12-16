@@ -23,6 +23,7 @@ type Props = {
   expiresAt: string | null;
   admin?: boolean;
   referral?: ReactNode;
+  proof?: ReactNode;
 };
 
 const TABS = [
@@ -122,7 +123,7 @@ function move<T>(arr: T[], i: number, d: number) {
   [arr[i], arr[j]] = [arr[j], arr[i]];
 }
 
-export default function Editor({ initial, slug: initialSlug, plan, publicUrl, rootUrl, single, email, live, expiresAt, admin, referral }: Props) {
+export default function Editor({ initial, slug: initialSlug, plan, publicUrl, rootUrl, single, email, live, expiresAt, admin, referral, proof }: Props) {
   const [c, setC] = useState<Content>(initial);
   const [saved, setSaved] = useState(() => JSON.stringify(initial));
   const [slug, setSlug] = useState(initialSlug);
@@ -257,6 +258,7 @@ export default function Editor({ initial, slug: initialSlug, plan, publicUrl, ro
           </div>
         ) : null}
         {referral}
+        {proof}
         <div className="ed-switch">
           <button type="button" className={`btn${view === 'edit' ? ' primary' : ''}`} onClick={() => setView('edit')}>Edit</button>
           <button type="button" className={`btn${view === 'preview' ? ' primary' : ''}`} onClick={() => setView('preview')}>Pratinjau</button>

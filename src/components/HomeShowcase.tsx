@@ -6,12 +6,13 @@ import { TEMPLATES, templateMeta } from '@/lib/templates';
 import { THEMES } from '@/lib/themes';
 import SiteView from './SiteView';
 import PromoPopup, { type PromoOffer } from './PromoPopup';
+import SocialProofToast from './SocialProofToast';
 
 const STEP_MS = 1000;
 
 // Beranda julexbz.com: situs pemilik yang berganti template tiap 1 detik supaya pengunjung melihat semua tampilan.
 // Klik template atau warna di popup menghentikan pergantian dan memakai pilihan itu di halaman ini (hanya di layar pengunjung, tidak disimpan).
-export default function HomeShowcase({ content, rootUrl, href, price, was, promo }: { content: Content; rootUrl: string; href: string; price: string; was: string; promo: PromoOffer | null }) {
+export default function HomeShowcase({ content, rootUrl, href, price, was, promo, buyers = [] }: { content: Content; rootUrl: string; href: string; price: string; was: string; promo: PromoOffer | null; buyers?: { name: string; paidAt: string }[] }) {
   const [tpl, setTpl] = useState<TemplateId>(content.template);
   const [theme, setTheme] = useState<ThemeId>(content.theme);
   const [auto, setAuto] = useState(true);
@@ -57,6 +58,7 @@ export default function HomeShowcase({ content, rootUrl, href, price, was, promo
       <SiteView content={shown} plan="pro" rootUrl={rootUrl} />
       {/* Popup dan tombol jeda memakai tampilan tetap supaya tidak ikut berganti tiap detik. */}
       <div className="site promo-host" data-template="cerah" data-theme="cobalt">
+        <SocialProofToast buyers={buyers} paused={popupOpen} />
         <PromoPopup
           href={href}
           price={price}
