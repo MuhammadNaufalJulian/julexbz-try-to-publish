@@ -169,11 +169,11 @@
 .jxadm .adm-search input{flex:1 1 16rem;min-height:2.7rem;padding:0 .9rem;border:1.5px solid #D9D3CB;border-radius:10px;background:#fff;font:500 .95rem var(--body)}
 .jxadm .adm-search input:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 3px var(--or-m)}
 
-/* Notifikasi pelanggan baru */
-.proof{position:fixed;left:14px;bottom:14px;z-index:40;display:flex;align-items:center;gap:10px;max-width:min(320px,calc(100vw - 28px));padding:10px 12px;border-radius:14px;background:#fff;color:#1B1206;border:1px solid #FBD9B5;box-shadow:0 8px 24px rgba(27,18,6,.18);font:14px/1.35 system-ui,sans-serif;animation:proofin .35s ease}
-.proof small{display:block;color:#6b5d4d;font-size:12px}
-.proof-dot{width:9px;height:9px;border-radius:50%;background:#128A4B;flex:none}
-.proof button{margin-left:auto;border:0;background:none;color:#6b5d4d;font-size:20px;line-height:1;cursor:pointer;padding:2px 4px}
-@keyframes proofin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-color-scheme:dark){.proof{background:#2A1B0D;color:#FFF7EE;border-color:#5A3513}.proof small,.proof button{color:#d8c7b3}}
+/* Notifikasi pelanggan baru: tengah atas, palet oranye */
+.proof{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:10px;width:max-content;max-width:min(360px,calc(100vw - 28px));padding:10px 14px;border-radius:999px;background:linear-gradient(135deg,#FF8A1F,#E8760F);color:#1B1206;border:1px solid #C2570A;box-shadow:0 8px 24px rgba(194,87,10,.35);font:14px/1.35 system-ui,sans-serif;animation:proofin .35s ease}
+.proof strong{font-weight:800}
+.proof small{display:block;color:#3a2307;font-size:12px}
+.proof-dot{width:10px;height:10px;border-radius:50%;background:#FFF7EE;box-shadow:0 0 0 3px rgba(27,18,6,.25);flex:none}
+.proof button{margin-left:6px;border:0;background:none;color:#1B1206;font-size:20px;line-height:1;cursor:pointer;padding:2px 4px}
+@keyframes proofin{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
 .proof-toggle{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;margin:10px 0}
