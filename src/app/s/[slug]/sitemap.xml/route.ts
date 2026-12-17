@@ -1,5 +1,6 @@
 import { getSiteForSlug, HOME_KEY, rootUrl } from '@/lib/home';
 import { MODE, siteUrl } from '@/lib/config';
+import { LANDINGS } from '@/lib/landings';
 import { listPublishedSlugs } from '@/lib/sites';
 
 export const dynamic = 'force-dynamic';
@@ -24,6 +25,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ slug: string }
   const urls = [root + '/', root + '/kartu'];
   if (MODE !== 'single') {
     urls.push(root + '/mulai');
+    for (const l of LANDINGS) urls.push(`${root}/${l.slug}`);
     for (const s of await listPublishedSlugs()) urls.push(siteUrl(s) + '/');
   }
   return xml(urls);

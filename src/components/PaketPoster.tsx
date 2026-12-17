@@ -3,6 +3,7 @@ import { PRO, rupiah } from '@/lib/plans';
 import { TEMPLATES } from '@/lib/templates';
 import { THEMES } from '@/lib/themes';
 import { ROOT_DOMAIN } from '@/lib/config';
+import { LANDINGS } from '@/lib/landings';
 
 const FEATURES: { t: string; d: string }[] = [
   { t: 'Situs pribadi di alamat namamu', d: `namamu.${ROOT_DOMAIN}, terbit otomatis setelah pembayaran berhasil.` },
@@ -58,6 +59,9 @@ export default function PaketPoster() {
             <Link className="btn lg" href="/masuk" data-track="paket-masuk">Sudah punya akun? Masuk</Link>
           </div>
           <p className="poster-note">Punya kode promo? Masukkan saat pembayaran. Kode dipisah koma kalau lebih dari satu.</p>
+        <nav className="poster-links" aria-label="Pelajari lebih lanjut">
+          {LANDINGS.map((l) => <Link key={l.slug} href={`/${l.slug}`}>{l.h1}</Link>)}
+        </nav>
         </article>
       </main>
       <p className="powered">&copy; julexbz.com</p>
