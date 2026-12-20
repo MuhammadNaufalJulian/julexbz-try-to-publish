@@ -4,6 +4,7 @@ import { TEMPLATES } from '@/lib/templates';
 import { THEMES } from '@/lib/themes';
 import { ROOT_DOMAIN } from '@/lib/config';
 import { LANDINGS } from '@/lib/landings';
+import PaketSlides from './PaketSlides';
 
 const FEATURES: { t: string; d: string }[] = [
   { t: 'Situs pribadi di alamat namamu', d: `namamu.${ROOT_DOMAIN}, terbit otomatis setelah pembayaran berhasil.` },
@@ -42,17 +43,22 @@ export default function PaketPoster() {
             </p>
           </div>
 
-          <ul className="poster-feats">
-            {FEATURES.map((f, i) => (
-              <li key={f.t}>
-                <span className="n" aria-hidden="true">{i + 1}</span>
-                <div>
-                  <h2>{f.t}</h2>
-                  <p>{f.d}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <PaketSlides domain={ROOT_DOMAIN} templates={TEMPLATES.length} swatches={THEMES.map((t) => t.swatch)} price={rupiah(PRO.amount)} was={rupiah(PRO.listAmount)} />
+
+          <details className="poster-all">
+            <summary>Lihat semua {FEATURES.length} fitur</summary>
+            <ul className="poster-feats">
+              {FEATURES.map((f, i) => (
+                <li key={f.t}>
+                  <span className="n" aria-hidden="true">{i + 1}</span>
+                  <div>
+                    <h2>{f.t}</h2>
+                    <p>{f.d}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </details>
 
           <div className="poster-cta">
             <Link className="btn primary lg" href="/daftar" data-track="paket-buat-situs">Buat situs kamu sekarang</Link>
