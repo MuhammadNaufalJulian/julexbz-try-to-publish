@@ -451,7 +451,7 @@ export default function Editor({ initial, slug: initialSlug, plan, publicUrl, ro
                       <li key={k.text}>{k.ok ? '✅' : '⬜'} {k.text}</li>
                     ))}
                   </ul>
-                  <p className="note">Situsmu otomatis memuat namamu di judul, data terstruktur, dan peta situs. Google butuh beberapa hari sampai minggu untuk mengindeks situs baru, dan peringkat pertama tidak bisa dijamin, terutama kalau banyak orang lain bernama sama.</p>
+                  <p className="note">Situsmu otomatis memuat nama lengkap dari profil di judul, deskripsi, data terstruktur, dan peta situs. Alamat situs (subdomain) tidak memengaruhi itu. Google butuh beberapa hari sampai minggu untuk mengindeks situs baru, dan peringkat pertama tidak bisa dijamin, terutama kalau banyak orang lain bernama sama.</p>
                 </div>
                 <div className="fld">
                   <label>Tautan kartu</label>

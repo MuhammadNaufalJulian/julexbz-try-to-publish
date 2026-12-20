@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { Site } from './sites';
 import { siteUrl } from './config';
+import { describePerson } from './seo';
 
 // Judul halaman: selalu memuat nama lengkap, di depan.
 export function shareTitle(c: Site['content']): string {
@@ -26,6 +27,7 @@ export function shareMetadata(site: Site, o: { title?: string; description?: str
       title,
       description,
       type: 'profile',
+      siteName: c.name,
       url: o.path ?? '/',
       images: [{ url: '/og', width: 1200, height: 630, alt: `Kartu nama ${c.name}` }],
     },
@@ -52,7 +54,7 @@ export function personJsonLd(site: Site, url: string): string {
       url: home,
       mainEntityOfPage: home,
       ...(c.role ? { jobTitle: c.role } : {}),
-      ...(c.tagline ? { description: c.tagline } : {}),
+      ...(describePerson(c) ? { description: describePerson(c) } : {}),
       image: `${url.replace(/\/$/, '')}/og`,
       ...(same.length ? { sameAs: same } : {}),
       ...(c.skills.length ? { knowsAbout: c.skills.slice(0, 10) } : {}),
