@@ -23,6 +23,7 @@ export default function PrintBar({ style, auto }: { style: CvStyle; auto: boolea
         </div>
         <div className="grp">
           <a className="btn" href="?gaya=ringkas" aria-current={style === 'ringkas' ? 'true' : undefined}>Gaya ringkas</a>
+          <a className="btn" href="?gaya=ats" aria-current={style === 'ats' ? 'true' : undefined}>Gaya ATS</a>
           <a className="btn" href="?gaya=modern" aria-current={style === 'modern' ? 'true' : undefined}>Gaya modern</a>
           <button type="button" className="btn primary" onClick={() => window.print()}>Unduh PDF</button>
         </div>

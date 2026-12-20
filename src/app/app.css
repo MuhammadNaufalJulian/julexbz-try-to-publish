@@ -190,3 +190,41 @@
 .seo-more ul{list-style:none;padding:0;display:grid;gap:.4rem}
 .seo-more a,.poster-links a{color:var(--accent)}
 .poster-links{display:grid;gap:.4rem;padding:0 1.6rem 1.6rem;font-size:.9rem}
+
+/* Statistik pelanggan */
+.stats-page .pad{max-width:880px;margin:0 auto;padding:16px}
+.st-range{display:flex;gap:6px;margin:12px 0}
+.st-range a{padding:6px 12px;border:1px solid var(--or-m);border-radius:999px;font-size:.85rem;text-decoration:none;color:inherit}
+.st-range a.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.st-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0}
+.st-kpi div{background:var(--or-l);border:1px solid var(--or-m);border-radius:14px;padding:12px 14px}
+.st-kpi small{display:block;color:var(--muted,#6b5d4d)}.st-kpi b{font-size:1.6rem}
+.st-card{border:1px solid var(--or-m);border-radius:14px;padding:14px;margin:10px 0}
+.st-card h2{font-size:1rem;margin:0 0 8px}
+.st-bars{display:flex;align-items:flex-end;gap:2px;height:120px}
+.st-bars div{flex:1;height:100%;display:flex;align-items:flex-end}.st-bars i{display:block;width:100%;background:var(--accent);border-radius:2px 2px 0 0}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.st-card ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.st-card li{position:relative;display:flex;justify-content:space-between;gap:8px;padding:4px 6px;font-size:.9rem;overflow:hidden;word-break:break-all}
+.st-card li i{position:absolute;left:0;bottom:0;height:3px;background:var(--or-m)}
+.st-empty{color:var(--muted,#6b5d4d);font-size:.9rem}.st-note{font-size:.78rem;color:var(--muted,#6b5d4d);margin-top:14px}
+
+/* Formulir kontak dan kotak masuk */
+.cf{display:grid;gap:10px;max-width:480px;margin-top:1rem;position:relative}
+.cf label{display:grid;gap:4px;font-size:.9rem}
+.cf input,.cf textarea{font:inherit;padding:10px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit;opacity:.9}
+.cf small{opacity:.7}.cf-err{color:#b3261e}.cf-done{font-weight:600}
+.inbox{list-style:none;padding:0;display:grid;gap:10px}
+.inbox li{border:1px solid var(--or-m);border-radius:14px;padding:12px 14px}
+.inbox li.new{border-color:var(--accent);background:var(--or-l)}
+.inbox-h{display:flex;justify-content:space-between;gap:8px}.inbox-h span{color:var(--muted,#6b5d4d);font-size:.85rem}
+.inbox p{white-space:pre-wrap;margin:.5rem 0}.inbox-set{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* QR dan kelengkapan profil */
+.qr{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-top:10px}
+.qr-img{width:140px;height:140px;border:1px solid var(--or-m);border-radius:10px;overflow:hidden;background:#fff;flex:none}
+.qr-img svg{width:100%;height:100%;display:block}
+.cmp{border:1px solid var(--or-m);background:var(--or-l);border-radius:14px;padding:10px 14px;margin:10px 0}
+.cmp-h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.9rem}
+.cmp-bar{height:8px;border-radius:99px;background:var(--or-m);margin:8px 0;overflow:hidden}.cmp-bar i{display:block;height:100%;background:var(--accent)}
+.cmp details{font-size:.85rem}.cmp ul{list-style:none;padding:0;margin:.4rem 0 0;display:grid;gap:4px}

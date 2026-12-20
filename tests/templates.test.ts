@@ -16,7 +16,7 @@ test('template: data lama tanpa field baru tetap valid dan mendapat nilai bawaan
     assert.equal(r.value.template, 'klasik');
     assert.deepEqual(r.value.education, []);
     assert.equal(r.value.contact.phone, '');
-    assert.deepEqual(r.value.cv, { enabled: true, showPhoto: true, style: 'ringkas' });
+    assert.deepEqual(r.value.cv, { enabled: true, showPhoto: true, style: 'ringkas', lang: 'id' });
   }
 });
 

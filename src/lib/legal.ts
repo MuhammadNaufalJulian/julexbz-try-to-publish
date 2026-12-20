@@ -15,6 +15,7 @@ export const LEGAL: Record<LegalDoc['slug'], LegalDoc> = {
         'Akun: email, nama, dan kata sandi. Kata sandi disimpan dalam bentuk hash (bcrypt), jadi kami tidak bisa membacanya.',
         'Isi situs: teks, tautan, dan foto yang kamu isi di dashboard. Isi situs yang diterbitkan bisa dilihat siapa pun yang membuka alamatnya.',
         'Pembayaran: nomor pesanan, nominal, status, dan kode voucher yang dipakai. Kami tidak menyimpan data e-wallet atau rekening kamu; pembayaran QRIS diproses oleh Midtrans.',
+        'Pesan formulir kontak: nama, email, dan isi pesan yang dikirim pengunjung lewat situs pelanggan disimpan dan diteruskan ke email pemilik situs. Pemilik bisa menghapusnya kapan saja dari dashboard, dan formulir bisa dimatikan.',
         'Notifikasi pelanggan baru: setelah kamu berlangganan, nama depan dan inisial nama belakangmu (misalnya "Budi S.") beserta waktunya bisa tampil di notifikasi kecil di beranda julexbz.com. Email dan nominal tidak ditampilkan. Kamu bisa menyembunyikannya kapan saja lewat dashboard.',
         'Statistik kunjungan: halaman yang dibuka, asal tautan (nama situs perujuk), jenis perangkat, dan klik pada tombol atau tautan keluar. Tanpa cookie dan tanpa menyimpan alamat IP; pengunjung dibedakan lewat kode acak yang berganti setiap hari. Pengaturan "Do Not Track" di browser dihormati.',
         'Teknis: catatan percobaan masuk dan permintaan reset password untuk membatasi penyalahgunaan, serta log server standar dari penyedia hosting.',

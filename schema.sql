@@ -240,3 +240,24 @@ alter table orders add column if not exists reminder_asked_at timestamptz;
 
 -- Pelanggan yang tidak mau namanya (disamarkan) tampil di notifikasi "baru berlangganan" di beranda.
 alter table users add column if not exists hide_proof boolean not null default false;
+
+-- split
+
+-- Kotak masuk formulir kontak di situs pelanggan.
+create table if not exists messages (
+  id uuid primary key default gen_random_uuid(),
+  site_id uuid not null references sites(id) on delete cascade,
+  name text not null,
+  email text not null,
+  body text not null,
+  read boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+-- split
+
+create index if not exists messages_site_idx on messages(site_id, created_at desc);
+
+-- split
+
+alter table sites add column if not exists inbox boolean not null default true;

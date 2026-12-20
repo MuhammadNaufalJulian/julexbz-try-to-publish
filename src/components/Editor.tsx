@@ -9,6 +9,10 @@ import { LIMITS, CV_STYLES, type Content } from '@/lib/content';
 import { TEMPLATES, templateMeta, type TemplateGroup } from '@/lib/templates';
 import { hasStarter, applyStarter } from '@/lib/professions';
 import { seoChecks } from '@/lib/seo';
+import { atsChecks, applyAtsSettings } from '@/lib/ats';
+import { CV_LANGS } from '@/lib/cvLabels';
+import QrCard from './QrCard';
+import Completeness from './Completeness';
 import { PLATFORMS, platformFor } from '@/lib/social';
 
 type Props = {
@@ -24,6 +28,7 @@ type Props = {
   admin?: boolean;
   referral?: ReactNode;
   proof?: ReactNode;
+  unread?: number;
 };
 
 const TABS = [
@@ -123,7 +128,7 @@ function move<T>(arr: T[], i: number, d: number) {
   [arr[i], arr[j]] = [arr[j], arr[i]];
 }
 
-export default function Editor({ initial, slug: initialSlug, plan, publicUrl, rootUrl, single, email, live, expiresAt, admin, referral, proof }: Props) {
+export default function Editor({ initial, slug: initialSlug, plan, publicUrl, rootUrl, single, email, live, expiresAt, admin, referral, proof, unread }: Props) {
   const [c, setC] = useState<Content>(initial);
   const [saved, setSaved] = useState(() => JSON.stringify(initial));
   const [slug, setSlug] = useState(initialSlug);
@@ -230,6 +235,8 @@ export default function Editor({ initial, slug: initialSlug, plan, publicUrl, ro
           {admin ? <a className="btn" href="/admin/voucher">Voucher</a> : null}
           {admin ? <a className="btn" href="/admin/performa">Performa</a> : null}
           {admin ? <a className="btn" href="/admin/situs">Situs</a> : null}
+          {!single ? <a className="btn" href="/dashboard/statistik">Statistik</a> : null}
+          {!single ? <a className="btn" href="/dashboard/pesan">{unread ? `Pesan (${unread})` : 'Pesan'}</a> : null}
           {live ? <a className="btn" href={livePublicUrl} target="_blank" rel="noopener noreferrer">Buka situs</a> : null}
           <button type="button" className="btn primary" disabled={!dirty || saving} onClick={save}>Simpan</button>
           <form action={logout}>
@@ -257,6 +264,7 @@ export default function Editor({ initial, slug: initialSlug, plan, publicUrl, ro
             <a className="btn sm primary" href="/bayar">{plan === 'trial' ? 'Bayar sekarang' : 'Perpanjang'}</a>
           </div>
         ) : null}
+        <Completeness c={c} />
         {referral}
         {proof}
         <div className="ed-switch">
@@ -464,6 +472,7 @@ export default function Editor({ initial, slug: initialSlug, plan, publicUrl, ro
                     <a className="btn sm" href={`${livePublicUrl}/kontak.vcf`}>Unduh kontak (.vcf)</a>
                   </div>
                   <p className="note">Tautan ini menampilkan kartu 3D saja, dengan tombol simpan kontak. Pratinjau gambar muncul otomatis saat dibagikan di chat. Perubahan baru terlihat di tautan setelah kamu menekan Simpan.</p>
+                  <QrCard url={`${livePublicUrl}/kartu`} name={c.name} />
                 </div>
                 <div className="fld">
                   <label>CV</label>
@@ -478,9 +487,23 @@ export default function Editor({ initial, slug: initialSlug, plan, publicUrl, ro
                   <label htmlFor="cv-style">Gaya CV</label>
                   <select id="cv-style" value={c.cv.style} onChange={(e) => edit((d) => { d.cv.style = e.target.value as Content['cv']['style']; })}>
                     {CV_STYLES.map((s) => (
-                      <option key={s} value={s}>{s === 'ringkas' ? 'Ringkas (satu kolom)' : 'Modern (dua kolom)'}</option>
+                      <option key={s} value={s}>{s === 'ringkas' ? 'Ringkas (satu kolom)' : s === 'ats' ? 'ATS (satu kolom, tanpa foto, polos)' : 'Modern (dua kolom)'}</option>
                     ))}
                   </select>
+                  <label htmlFor="cv-lang">Bahasa judul bagian CV</label>
+                  <select id="cv-lang" value={c.cv.lang} onChange={(e) => edit((d) => { d.cv.lang = e.target.value as Content['cv']['lang']; })}>
+                    {CV_LANGS.map((l) => (
+                      <option key={l} value={l}>{l === 'id' ? 'Indonesia (Ringkasan, Pengalaman, ...)' : 'English (Summary, Experience, ...)'}</option>
+                    ))}
+                  </select>
+                  <label>CV mudah dibaca mesin</label>
+                  <ul className="note" style={{ listStyle: 'none', padding: 0, display: 'grid', gap: 6 }}>
+                    {atsChecks(c).map((k) => (
+                      <li key={k.text}>{k.ok ? '✅' : '⬜'} {k.text}</li>
+                    ))}
+                  </ul>
+                  <button type="button" className="btn sm" onClick={() => edit((d) => { applyAtsSettings(d); })}>Terapkan gaya ATS dan sembunyikan foto</button>
+                  <p className="note">Ini pedoman umum agar CV mudah dibaca mesin, bukan jaminan lolos seleksi perusahaan tertentu. Isi yang jelas dan sesuai lowongan tetap yang paling menentukan.</p>
                   {c.cv.enabled ? (
                     <>
                       <div className="linkrow">

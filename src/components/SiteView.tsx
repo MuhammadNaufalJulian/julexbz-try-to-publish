@@ -6,8 +6,9 @@ import LanyardCard from './LanyardCard';
 import NavBar from './NavBar';
 import CopyButton from './CopyButton';
 import ShareButton from './ShareButton';
+import ContactForm from './ContactForm';
 
-type Props = { content: Content; plan: string; rootUrl: string; embedded?: boolean };
+type Props = { content: Content; plan: string; rootUrl: string; embedded?: boolean; contactForm?: boolean };
 
 function Section({ id, label, children }: { id: string; label: string; children: React.ReactNode }) {
   return (
@@ -18,12 +19,13 @@ function Section({ id, label, children }: { id: string; label: string; children:
   );
 }
 
-export default function SiteView({ content: c, plan, rootUrl, embedded }: Props) {
+export default function SiteView({ content: c, plan, rootUrl, embedded, contactForm }: Props) {
   const L = labelsFor(c.template);
   const paras = c.about.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
   const links = c.contact.links.map((l) => ({ label: l.label, href: safeUrl(l.url) })).filter((l): l is { label: string; href: string } => !!l.href);
   const hasAbout = paras.length > 0 || c.skills.length > 0;
-  const hasContact = !!c.contact.email || !!c.contact.phone || links.length > 0;
+  const showForm = !!contactForm && !embedded;
+  const hasContact = !!c.contact.email || !!c.contact.phone || links.length > 0 || showForm;
   const telHref = c.contact.phone ? telLink(c.contact.phone) : null;
   const waHref = c.contact.phone ? waLink(c.contact.phone) : null;
 
@@ -53,10 +55,10 @@ export default function SiteView({ content: c, plan, rootUrl, embedded }: Props)
               {c.tagline ? <p className="tagline">{c.tagline}</p> : null}
               {/* Di pratinjau dashboard tombol ini tidak aktif karena alamatnya milik dashboard, bukan situs. */}
               <div className="cta" inert={embedded}>
-                <a className="btn primary lg" href="/kontak.vcf">Simpan kontak</a>
+                <a className="btn primary lg" href="/kontak.vcf" data-track="simpan-kontak">Simpan kontak</a>
                 <ShareButton name={c.name} />
                 {c.projects.length ? <a className="btn lg" href="#proyek">{L.viewProjects}</a> : null}
-                {c.cv.enabled ? <a className="btn lg" href="/cv">Lihat CV</a> : null}
+                {c.cv.enabled ? <a className="btn lg" href="/cv" data-track="lihat-cv">Lihat CV</a> : null}
               </div>
               <p className="hint">Tarik kartu untuk mengayunkannya. Ketuk untuk membalik.</p>
             </div>
@@ -161,6 +163,7 @@ export default function SiteView({ content: c, plan, rootUrl, embedded }: Props)
                   ))}
                 </ul>
               ) : null}
+              {showForm ? <ContactForm /> : null}
             </Section>
           ) : null}
 

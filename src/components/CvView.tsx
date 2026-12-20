@@ -1,6 +1,7 @@
 import { telLink } from '@/lib/social';
 import { safeUrl, type Content, type CvStyle } from '@/lib/content';
 import { photoSrc } from '@/lib/photo';
+import { cvLabels } from '@/lib/cvLabels';
 
 // Tampilan ringkas dari alamat tautan: "github.com/budi" bukan "https://github.com/budi/".
 function shortUrl(u: string): string {
@@ -44,7 +45,7 @@ function About({ c }: { c: Content }) {
   if (!c.about.trim()) return null;
   return (
     <section className="cv-sec">
-      <h2>Ringkasan</h2>
+      <h2>{cvLabels(c.cv.lang).summary}</h2>
       <Para text={c.about} />
     </section>
   );
@@ -54,7 +55,7 @@ function Experience({ c }: { c: Content }) {
   if (!c.experience.length) return null;
   return (
     <section className="cv-sec">
-      <h2>Pengalaman</h2>
+      <h2>{cvLabels(c.cv.lang).experience}</h2>
       {c.experience.map((x, i) => (
         <div className="cv-item" key={i}>
           <div className="cv-row">
@@ -73,7 +74,7 @@ function Education({ c }: { c: Content }) {
   if (!c.education.length) return null;
   return (
     <section className="cv-sec">
-      <h2>Pendidikan</h2>
+      <h2>{cvLabels(c.cv.lang).education}</h2>
       {c.education.map((x, i) => (
         <div className="cv-item" key={i}>
           <div className="cv-row">
@@ -92,7 +93,7 @@ function Projects({ c }: { c: Content }) {
   if (!c.projects.length) return null;
   return (
     <section className="cv-sec">
-      <h2>Proyek</h2>
+      <h2>{cvLabels(c.cv.lang).projects}</h2>
       {c.projects.map((p, i) => {
         const link = safeUrl(p.url);
         return (
@@ -114,7 +115,7 @@ function Skills({ c }: { c: Content }) {
   if (!c.skills.length) return null;
   return (
     <section className="cv-sec">
-      <h2>Keahlian</h2>
+      <h2>{cvLabels(c.cv.lang).skills}</h2>
       <ul className="cv-tags">
         {c.skills.map((x, i) => (
           <li key={i}>{x}</li>
@@ -152,7 +153,7 @@ function Sheet({ children }: { children: React.ReactNode }) {
 }
 
 export default function CvView({ c, style }: { c: Content; style: CvStyle }) {
-  const photo = c.cv.showPhoto && c.photoId ? (
+  const photo = style !== 'ats' && c.cv.showPhoto && c.photoId ? (
     // eslint-disable-next-line @next/next/no-img-element
     <img className="cv-photo" src={photoSrc(c.photoId)} alt={`Foto ${c.name}`} />
   ) : null;
@@ -182,7 +183,7 @@ export default function CvView({ c, style }: { c: Content; style: CvStyle }) {
   }
 
   return (
-    <div className="cv-page cv-ringkas">
+    <div className={`cv-page ${style === 'ats' ? 'cv-ats' : 'cv-ringkas'}`} lang={c.cv.lang}>
       <Sheet>
         <div className="cv-inner">
           <header className="cv-head">

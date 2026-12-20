@@ -795,3 +795,12 @@
 }
 .chips{display:flex;flex-wrap:wrap;gap:.4rem}
 .bphone a{color:inherit;text-decoration:underline}
+
+/* gaya ATS: satu kolom, tanpa foto, polos hitam putih */
+.cv-ats .cv-inner{padding:0 18mm}
+.cv-ats .cv-name{font:700 20pt/1.15 var(--body);letter-spacing:0}
+.cv-ats .cv-role{color:#111827;font:600 11.5pt var(--body)}
+.cv-ats .cv-sec h2{color:#111827;font:700 10.5pt var(--body);letter-spacing:.04em;border-bottom:1.5px solid #111827}
+.cv-ats .cv-when,.cv-ats .cv-org,.cv-ats .cv-contact{color:#111827;font-family:var(--body)}
+.cv-ats .cv-tags li{border:0;padding:0 .2rem 0 0;border-radius:0}
+.cv-ats .cv-tags li:not(:last-child)::after{content:','}

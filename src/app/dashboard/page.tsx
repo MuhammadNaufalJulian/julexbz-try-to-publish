@@ -7,6 +7,7 @@ import ClaimSite from '@/components/ClaimSite';
 import ReferralCard from '@/components/ReferralCard';
 import { getReferralInfo } from '@/lib/referral';
 import { getHideProof } from '@/lib/proof';
+import { unreadCount } from '@/lib/inbox';
 import ProofToggle from '@/components/ProofToggle';
 
 export const dynamic = 'force-dynamic';
@@ -26,6 +27,7 @@ export default async function Page() {
   const info = proActive ? await getReferralInfo(user.id) : null;
 
   const hideProof = MODE !== 'single' ? await getHideProof(user.id) : false;
+  const unread = MODE !== 'single' ? await unreadCount(site.id) : 0;
 
   return (
     <Editor
@@ -39,6 +41,7 @@ export default async function Page() {
       live={site.published}
       expiresAt={site.planExpiresAt}
       admin={MODE !== 'single' && isAdminEmail(user.email)}
+      unread={unread}
       proof={MODE !== 'single' ? <ProofToggle initialHide={hideProof} /> : null}
       referral={info ? <ReferralCard info={info} rootUrl={rootUrl} /> : null}
     />

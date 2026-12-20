@@ -1,4 +1,5 @@
 import { resolveLink } from './social.ts';
+import { CV_LANGS, type CvLang } from './cvLabels.ts';
 
 // Bentuk data satu situs, nilai awal, dan pembersih input dari klien.
 // Tanpa dependensi supaya mudah diuji.
@@ -12,7 +13,7 @@ export const TEMPLATE_IDS = ['klasik', 'cerah', 'pop', 'neon', 'gradasi', 'perme
   'developer', 'desainer', 'fotografer', 'kesehatan', 'pengajar', 'hukum', 'kuliner', 'musisi'] as const;
 export type TemplateId = (typeof TEMPLATE_IDS)[number];
 
-export const CV_STYLES = ['ringkas', 'modern'] as const;
+export const CV_STYLES = ['ringkas', 'modern', 'ats'] as const;
 export type CvStyle = (typeof CV_STYLES)[number];
 
 export type Link = { label: string; url: string };
@@ -36,7 +37,7 @@ export type Content = {
   experience: Experience[];
   education: Education[];
   contact: { email: string; phone: string; links: Link[] };
-  cv: { enabled: boolean; showPhoto: boolean; style: CvStyle };
+  cv: { enabled: boolean; showPhoto: boolean; style: CvStyle; lang: CvLang };
 };
 
 export const LIMITS = {
@@ -65,7 +66,7 @@ export function defaultContent(name = 'Nama Kamu'): Content {
     experience: [],
     education: [],
     contact: { email: '', phone: '', links: [] },
-    cv: { enabled: true, showPhoto: true, style: 'ringkas' },
+    cv: { enabled: true, showPhoto: true, style: 'ringkas', lang: 'id' },
   };
 }
 
@@ -88,7 +89,7 @@ export function sampleContent(): Content {
     experience: [{ role: 'Front-end Developer', org: 'Studio Lepas', period: '2024 - sekarang', desc: 'Membangun antarmuka aplikasi web untuk pelanggan bisnis.' }],
     education: [{ school: 'Universitas Contoh', degree: 'S1 Desain Komunikasi Visual', period: '2018 - 2022', desc: '' }],
     contact: { email: 'halo@contoh.id', phone: '', links: [{ label: 'LinkedIn', url: 'https://www.linkedin.com/' }] },
-    cv: { enabled: true, showPhoto: true, style: 'ringkas' },
+    cv: { enabled: true, showPhoto: true, style: 'ringkas', lang: 'id' },
   };
 }
 
@@ -248,6 +249,11 @@ export function sanitizeContent(input: unknown): Res<Content> {
     if (typeof cvIn.style !== 'string' || !(CV_STYLES as readonly string[]).includes(cvIn.style)) return { ok: false, error: 'Gaya CV tidak dikenal.' };
     cvStyle = cvIn.style as CvStyle;
   }
+  let cvLang: CvLang = 'id';
+  if (cvIn.lang != null) {
+    if (typeof cvIn.lang !== 'string' || !(CV_LANGS as readonly string[]).includes(cvIn.lang)) return { ok: false, error: 'Bahasa CV tidak dikenal.' };
+    cvLang = cvIn.lang as CvLang;
+  }
   const flag = (v: unknown, fallback: boolean) => (typeof v === 'boolean' ? v : fallback);
   const links = list<Link>(ct.links, LIMITS.links, 'Tautan', (x) => {
     const l = obj(x);
@@ -277,7 +283,7 @@ export function sanitizeContent(input: unknown): Res<Content> {
       experience: experience.value,
       education: education.value,
       contact: { email: email.value, phone: phone.value, links: links.value.filter((l) => l.url) },
-      cv: { enabled: flag(cvIn.enabled, true), showPhoto: flag(cvIn.showPhoto, true), style: cvStyle },
+      cv: { enabled: flag(cvIn.enabled, true), showPhoto: flag(cvIn.showPhoto, true), style: cvStyle, lang: cvLang },
     },
   };
 }
