@@ -5,8 +5,12 @@ import type { MsgInput } from './inboxCore';
 export type Message = { id: string; name: string; email: string; body: string; read: boolean; createdAt: string };
 
 export async function inboxEnabled(siteId: string): Promise<boolean> {
-  const rows = await q<{ inbox: boolean }>('select inbox from sites where id = $1', [siteId]);
-  return rows[0]?.inbox !== false;
+  try {
+    const rows = await q<{ inbox: boolean }>('select inbox from sites where id = $1', [siteId]);
+    return rows[0]?.inbox !== false;
+  } catch {
+    return false; // kolom belum dimigrasi: formulir disembunyikan, halaman tetap tampil
+  }
 }
 
 export async function setInbox(userId: string, on: boolean): Promise<void> {
@@ -32,8 +36,12 @@ export async function listMessages(siteId: string, limit = 100): Promise<Message
 }
 
 export async function unreadCount(siteId: string): Promise<number> {
-  const rows = await q<{ n: number }>('select count(*)::int as n from messages where site_id = $1 and read = false', [siteId]);
-  return rows[0]?.n ?? 0;
+  try {
+    const rows = await q<{ n: number }>('select count(*)::int as n from messages where site_id = $1 and read = false', [siteId]);
+    return rows[0]?.n ?? 0;
+  } catch {
+    return 0; // tabel messages belum dimigrasi
+  }
 }
 
 export async function markAllRead(siteId: string): Promise<void> {

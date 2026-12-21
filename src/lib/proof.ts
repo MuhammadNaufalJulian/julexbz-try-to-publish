@@ -27,8 +27,12 @@ export async function recentBuyers(limit = 6): Promise<Buyer[]> {
 }
 
 export async function getHideProof(userId: string): Promise<boolean> {
-  const rows = await q<{ hide_proof: boolean }>('select hide_proof from users where id = $1', [userId]);
-  return !!rows[0]?.hide_proof;
+  try {
+    const rows = await q<{ hide_proof: boolean }>('select hide_proof from users where id = $1', [userId]);
+    return !!rows[0]?.hide_proof;
+  } catch {
+    return false; // kolom hide_proof belum dimigrasi
+  }
 }
 
 export async function setHideProof(userId: string, hide: boolean): Promise<void> {
