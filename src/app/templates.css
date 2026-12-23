@@ -779,6 +779,172 @@
 [data-template="musisi"] .skills li{border-color:rgba(77,240,255,.45);border-radius:999px}
 [data-template="musisi"] .face{box-shadow:0 0 0 1px rgba(255,46,147,.4),0 20px 50px -10px rgba(255,46,147,.35)}
 
+/* ---------- Gamer & kreator ---------- */
+
+/* Gamer: esports, tepi bersudut, aksen merah dan cyan */
+[data-template="gamer"]{
+  --bg:#0A0A10;--fg:#E8F1FF;--muted:#93A0BD;--line:#1F2433;--surface:#12141F;--ok:#00E5FF;
+  --card:#10131E;--card-fg:#E8F1FF;--metal:#6B7489;
+  --accent:#FF2A55;--accent-fg:#FFFFFF;--accent-ink:#FF5C7C;--card-back:#1B0A2E;
+  --card-back-bg:linear-gradient(160deg,#1B0A2E,#7A0F3A 70%,#FF2A55);
+  --strap-bg:linear-gradient(180deg,#00E5FF,#FF2A55);
+  --display:"Orbitron","Unbounded",ui-sans-serif,system-ui,sans-serif;
+  color-scheme:dark;
+  background:linear-gradient(transparent 96%,rgba(0,229,255,.05) 0) 0 0/100% 4px,radial-gradient(46rem 26rem at 90% -8%,rgba(255,42,85,.22),transparent 62%),radial-gradient(40rem 26rem at -6% 40%,rgba(0,229,255,.12),transparent 60%),#0A0A10;
+}
+[data-template="gamer"] h1.name{font-weight:900;text-transform:uppercase;letter-spacing:.02em;line-height:1.02;font-size:clamp(2rem,7vw,3.8rem);background:linear-gradient(90deg,#fff,#00E5FF 55%,#FF2A55);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-template="gamer"] .role{text-transform:uppercase;letter-spacing:.16em;font-size:.82rem;color:#00E5FF}
+[data-template="gamer"] .nav{border-bottom:1px solid #FF2A55}
+[data-template="gamer"] .status{border:1px solid #00E5FF;color:#00E5FF;border-radius:0;background:rgba(0,229,255,.08);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);padding-inline:1rem}
+[data-template="gamer"] .btn{border:1px solid #00E5FF;border-radius:0;background:transparent;color:#E8F1FF;text-transform:uppercase;letter-spacing:.08em;font-weight:700;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);padding-inline:1.4rem}
+[data-template="gamer"] .btn.primary{background:#FF2A55;border-color:#FF2A55;color:#fff;box-shadow:0 0 26px rgba(255,42,85,.5)}
+[data-template="gamer"] .sec{border-top:1px solid var(--line)}
+[data-template="gamer"] .label{font-family:var(--display);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:#FF5C7C}
+[data-template="gamer"] .label::before{content:"// ";color:#00E5FF}
+[data-template="gamer"] .skills li{border:1px solid #00E5FF55;border-radius:0;background:rgba(0,229,255,.06);text-transform:uppercase;letter-spacing:.06em;font-size:.78rem}
+[data-template="gamer"] .skills li:nth-child(3n+2){border-color:#FF2A5566;background:rgba(255,42,85,.07)}
+[data-template="gamer"] .item{background:var(--surface);border:1px solid var(--line);border-left:3px solid #FF2A55;border-radius:0;padding:1rem 1.15rem;margin-bottom:.9rem}
+[data-template="gamer"] .item:first-child{border-top:1px solid var(--line)}
+[data-template="gamer"] .item h3{font-family:var(--display);font-size:.95rem;letter-spacing:.04em;text-transform:uppercase}
+[data-template="gamer"] .face{border-radius:6px;box-shadow:0 0 0 1px #00E5FF66,0 0 34px -6px rgba(255,42,85,.55)}
+[data-template="gamer"] .cname{font-family:var(--display);font-size:1rem;letter-spacing:.03em;text-transform:uppercase}
+[data-template="gamer"] .cphoto{border-radius:0;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+[data-template="gamer"] .foot{border-top:1px solid #FF2A55}
+
+/* Streamer: kamar siaran, ungu, penanda LIVE */
+[data-template="streamer"]{
+  --bg:#0F0B1E;--fg:#F3EEFF;--muted:#B3A6D9;--line:#2B2150;--surface:#181233;--ok:#34D399;
+  --card:#181233;--card-fg:#F3EEFF;--metal:#8A7DB8;
+  --accent:#8B5CF6;--accent-fg:#FFFFFF;--accent-ink:#B79CFF;--card-back:#2A1566;
+  --card-back-bg:linear-gradient(160deg,#2A1566,#6D3BE0 70%,#EC4899);
+  --strap-bg:linear-gradient(180deg,#8B5CF6,#EC4899);
+  --display:"Unbounded",ui-sans-serif,system-ui,sans-serif;
+  color-scheme:dark;
+  background:radial-gradient(44rem 26rem at 15% -8%,rgba(139,92,246,.38),transparent 62%),radial-gradient(40rem 24rem at 95% 20%,rgba(236,72,153,.2),transparent 60%),#0F0B1E;
+}
+[data-template="streamer"] h1.name{font-size:clamp(2.2rem,7.4vw,4rem);letter-spacing:-.02em;line-height:1.05}
+[data-template="streamer"] .role{color:#B79CFF;font-weight:600}
+[data-template="streamer"] .status{background:#EF4444;border:0;color:#fff;border-radius:6px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.72rem;padding:.3rem .7rem}
+[data-template="streamer"] .btn{border:1.5px solid #8B5CF6;border-radius:10px;background:transparent;color:#F3EEFF;font-weight:600}
+[data-template="streamer"] .btn.primary{background:#8B5CF6;color:#fff;box-shadow:0 8px 26px -6px rgba(139,92,246,.7)}
+[data-template="streamer"] .label{font-family:var(--display);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#B79CFF}
+[data-template="streamer"] .skills li{background:#8B5CF622;border:1px solid #8B5CF655;border-radius:8px;color:#E4DAFF}
+[data-template="streamer"] .item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem;margin-bottom:.9rem}
+[data-template="streamer"] .item:first-child{border-top:1px solid var(--line)}
+[data-template="streamer"] .item h3{font-family:var(--display);font-size:.98rem}
+[data-template="streamer"] .face{border-radius:20px;box-shadow:0 0 0 1px rgba(139,92,246,.5),0 22px 50px -10px rgba(139,92,246,.55)}
+[data-template="streamer"] .cphoto{border-radius:50%}
+
+/* Kreator konten: gelap, efek glitch cyan dan merah muda */
+[data-template="kreator"]{
+  --bg:#0B0B0E;--fg:#FAFAFA;--muted:#A2A2AD;--line:#22222A;--surface:#14141A;--ok:#25F4EE;
+  --card:#14141A;--card-fg:#FAFAFA;--metal:#7C7C88;
+  --accent:#FE2C55;--accent-fg:#FFFFFF;--accent-ink:#FF6B88;--card-back:#101014;
+  --card-back-bg:linear-gradient(160deg,#101014,#0B3F44 55%,#FE2C55);
+  --strap-bg:linear-gradient(180deg,#25F4EE,#FE2C55);
+  --display:"Bagel Fat One","Bricolage Grotesque",ui-sans-serif,sans-serif;
+  color-scheme:dark;
+  background:radial-gradient(40rem 22rem at 100% 0%,rgba(37,244,238,.16),transparent 62%),radial-gradient(40rem 22rem at 0% 10%,rgba(254,44,85,.2),transparent 60%),#0B0B0E;
+}
+[data-template="kreator"] h1.name{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,8vw,4.4rem);line-height:1;letter-spacing:0;text-shadow:3px 0 0 #25F4EE,-3px 0 0 #FE2C55}
+[data-template="kreator"] .role{color:#25F4EE;font-weight:600}
+[data-template="kreator"] .status{border:1px solid #25F4EE;color:#25F4EE;border-radius:999px}
+[data-template="kreator"] .btn{border:1.5px solid #FAFAFA;border-radius:999px;background:transparent;color:#FAFAFA;font-weight:600}
+[data-template="kreator"] .btn.primary{background:#FE2C55;border-color:#FE2C55;color:#fff;box-shadow:3px 3px 0 #25F4EE}
+[data-template="kreator"] .label{font-family:var(--display);font-size:1.15rem;color:#25F4EE;letter-spacing:.02em}
+[data-template="kreator"] .skills li{border:1.5px solid #FAFAFA33;border-radius:999px}
+[data-template="kreator"] .skills li:nth-child(odd){box-shadow:2px 2px 0 #FE2C55}
+[data-template="kreator"] .skills li:nth-child(even){box-shadow:2px 2px 0 #25F4EE}
+[data-template="kreator"] .item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1rem 1.15rem;margin-bottom:.9rem}
+[data-template="kreator"] .item:first-child{border-top:1px solid var(--line)}
+[data-template="kreator"] .item h3{font-family:var(--display);font-weight:400;font-size:1.15rem}
+[data-template="kreator"] .face{border-radius:22px;box-shadow:4px 4px 0 #25F4EE,-4px -4px 0 #FE2C55}
+[data-template="kreator"] .cname{font-family:var(--display);font-weight:400;text-shadow:2px 0 0 #25F4EE,-2px 0 0 #FE2C55}
+[data-template="kreator"] .cphoto{border-radius:16px}
+
+/* Atlet & pelatih kebugaran: hitam, oranye menyala, huruf tebal sempit */
+[data-template="atlet"]{
+  --bg:#101010;--fg:#F5F5F5;--muted:#A3A3A3;--line:#2A2A2A;--surface:#181818;--ok:#FF5A1F;
+  --card:#181818;--card-fg:#F5F5F5;--metal:#777;
+  --accent:#FF5A1F;--accent-fg:#101010;--accent-ink:#FF7A45;--card-back:#1A1A1A;
+  --card-back-bg:repeating-linear-gradient(135deg,#FF5A1F 0 14px,#101010 14px 28px);
+  --strap-bg:repeating-linear-gradient(135deg,#FF5A1F 0 10px,#101010 10px 20px);
+  --display:"Anton","Bebas Neue",Impact,ui-sans-serif,sans-serif;
+  color-scheme:dark;
+  background:repeating-linear-gradient(135deg,rgba(255,90,31,.06) 0 2px,transparent 2px 22px),#101010;
+}
+[data-template="atlet"] h1.name{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(3rem,11vw,6rem);line-height:.92;letter-spacing:.01em;font-style:italic}
+[data-template="atlet"] .role{text-transform:uppercase;letter-spacing:.2em;font-size:.85rem;color:#FF5A1F;font-weight:700}
+[data-template="atlet"] .status{background:#FF5A1F;color:#101010;border:0;border-radius:0;font-weight:800;text-transform:uppercase;letter-spacing:.08em;transform:skewX(-10deg)}
+[data-template="atlet"] .btn{border:2px solid #F5F5F5;border-radius:0;background:transparent;color:#F5F5F5;text-transform:uppercase;letter-spacing:.1em;font-weight:800;transform:skewX(-8deg)}
+[data-template="atlet"] .btn.primary{background:#FF5A1F;border-color:#FF5A1F;color:#101010}
+[data-template="atlet"] .sec{border-top:3px solid #FF5A1F}
+[data-template="atlet"] .label{font-family:var(--display);font-size:1.4rem;letter-spacing:.06em;text-transform:uppercase;color:#FF5A1F}
+[data-template="atlet"] .skills li{border:2px solid #F5F5F5;border-radius:0;text-transform:uppercase;font-weight:700;letter-spacing:.06em;font-size:.78rem}
+[data-template="atlet"] .item{background:var(--surface);border:0;border-left:6px solid #FF5A1F;border-radius:0;padding:1rem 1.15rem;margin-bottom:.9rem}
+[data-template="atlet"] .item:first-child{border-top:0}
+[data-template="atlet"] .item h3{font-family:var(--display);font-weight:400;font-size:1.45rem;text-transform:uppercase;letter-spacing:.03em}
+[data-template="atlet"] .face{border-radius:4px;box-shadow:8px 8px 0 #FF5A1F}
+[data-template="atlet"] .cname{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.5rem;letter-spacing:.02em;line-height:1}
+[data-template="atlet"] .cphoto{border-radius:0}
+[data-template="atlet"] .foot{border-top:3px solid #FF5A1F}
+
+/* Toko online & penjual: terang, oranye hangat, lencana dan kartu produk */
+[data-template="toko"]{
+  --bg:#FFF8F1;--fg:#2A1A0E;--muted:#7A604C;--line:#F1DCC6;--surface:#FFFFFF;--ok:#16A34A;
+  --card:#FFFFFF;--card-fg:#2A1A0E;--metal:#A8A29E;
+  --accent:#F26B0F;--accent-fg:#FFFFFF;--accent-ink:#C2540A;--card-back:#F26B0F;
+  --card-back-bg:linear-gradient(160deg,#F26B0F,#FF9A3D);
+  --strap-bg:linear-gradient(180deg,#F26B0F,#FFB566);
+  --display:"Plus Jakarta Sans","Bricolage Grotesque",ui-sans-serif,sans-serif;
+  color-scheme:light;
+  background:radial-gradient(40rem 20rem at 90% -6%,rgba(242,107,15,.16),transparent 62%),#FFF8F1;
+}
+[data-template="toko"] h1.name{font-weight:800;letter-spacing:-.035em}
+[data-template="toko"] .role{color:#C2540A;font-weight:700}
+[data-template="toko"] .nav{background:rgba(255,248,241,.92);border-bottom:1px solid var(--line)}
+[data-template="toko"] .status{background:#DCFCE7;border:1px solid #86EFAC;color:#166534;border-radius:999px;font-weight:600}
+[data-template="toko"] .btn{border:1.5px solid #F26B0F;border-radius:12px;background:#fff;color:#C2540A;font-weight:700}
+[data-template="toko"] .btn.primary{background:#F26B0F;color:#fff;box-shadow:0 8px 18px -8px rgba(242,107,15,.8)}
+[data-template="toko"] .label{font-weight:800;color:#C2540A;background:#FFE7D2;padding:.15rem .6rem;border-radius:999px;width:max-content;height:max-content}
+[data-template="toko"] .skills li{background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:0 2px 0 var(--line)}
+[data-template="toko"] .item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem 1.15rem;margin-bottom:.9rem;box-shadow:0 10px 24px -16px rgba(120,60,10,.45)}
+[data-template="toko"] .item:first-child{border-top:1px solid var(--line)}
+[data-template="toko"] .item h3{font-weight:800}
+[data-template="toko"] .face{border-radius:20px;box-shadow:0 24px 46px -16px rgba(242,107,15,.5)}
+[data-template="toko"] .front{border-color:var(--line)}
+[data-template="toko"] .cphoto{border-radius:14px}
+
+/* Mahasiswa & pencari kerja: kertas bergaris, tulisan tangan, stabilo kuning */
+[data-template="mahasiswa"]{
+  --bg:#FDFBF2;--fg:#1E2A44;--muted:#5C6884;--line:#D9DEEE;--surface:#FFFFFF;--ok:#2563EB;
+  --card:#FFFFFF;--card-fg:#1E2A44;--metal:#9AA3B8;
+  --accent:#2563EB;--accent-fg:#FFFFFF;--accent-ink:#1D4ED8;--card-back:#2563EB;
+  --card-back-bg:linear-gradient(160deg,#2563EB,#60A5FA);
+  --strap-bg:linear-gradient(180deg,#2563EB,#93C5FD);
+  --display:"Caveat","Fredoka",ui-rounded,cursive,sans-serif;
+  color-scheme:light;
+  background:linear-gradient(90deg,transparent 3.2rem,rgba(239,68,68,.35) 3.2rem 3.25rem,transparent 3.25rem),repeating-linear-gradient(transparent 0 1.7rem,rgba(37,99,235,.13) 1.7rem 1.75rem),#FDFBF2;
+}
+@media (max-width:760px){[data-template="mahasiswa"]{background:repeating-linear-gradient(transparent 0 1.7rem,rgba(37,99,235,.13) 1.7rem 1.75rem),#FDFBF2}}
+[data-template="mahasiswa"] h1.name{font-family:var(--display);font-weight:700;font-size:clamp(3rem,10vw,5.2rem);line-height:.95;letter-spacing:0}
+[data-template="mahasiswa"] .role{font-family:var(--display);font-size:1.5rem;color:#2563EB;font-weight:600}
+[data-template="mahasiswa"] .nav{background:rgba(253,251,242,.94);border-bottom:2px solid #1E2A44}
+[data-template="mahasiswa"] .status{background:#FEF08A;border:0;color:#1E2A44;border-radius:4px;transform:rotate(-1.5deg);font-weight:600}
+[data-template="mahasiswa"] .btn{border:2px solid #1E2A44;border-radius:10px 14px 10px 14px;background:#fff;color:#1E2A44;font-weight:600;box-shadow:3px 3px 0 #1E2A44}
+[data-template="mahasiswa"] .btn.primary{background:#2563EB;color:#fff}
+[data-template="mahasiswa"] .label{font-family:var(--display);font-size:1.7rem;font-weight:700;color:#1E2A44;background:linear-gradient(transparent 55%,#FEF08A 55%);width:max-content;height:max-content;padding:0 .2rem}
+[data-template="mahasiswa"] .skills li{background:#FEF08A;border:0;border-radius:3px;color:#1E2A44;font-weight:600;transform:rotate(-1deg)}
+[data-template="mahasiswa"] .skills li:nth-child(even){background:#BFDBFE;transform:rotate(1deg)}
+[data-template="mahasiswa"] .skills li:nth-child(3n){background:#BBF7D0}
+[data-template="mahasiswa"] .item{background:#fff;border:1.5px solid #1E2A44;border-radius:6px;padding:1rem 1.15rem;margin-bottom:1rem;box-shadow:4px 4px 0 rgba(30,42,68,.85)}
+[data-template="mahasiswa"] .item:first-child{border-top:1.5px solid #1E2A44}
+[data-template="mahasiswa"] .item h3{font-family:var(--display);font-size:1.5rem;font-weight:700}
+[data-template="mahasiswa"] .face{border:2px solid #1E2A44;border-radius:12px;box-shadow:6px 6px 0 #1E2A44}
+[data-template="mahasiswa"] .cname{font-family:var(--display);font-size:1.7rem;font-weight:700;line-height:1}
+[data-template="mahasiswa"] .cphoto{border:2px solid #1E2A44;border-radius:8px}
+[data-template="mahasiswa"] .foot{border-top:2px solid #1E2A44}
+
 /* Pemilih template berkelompok */
 .tplgroup{margin:.9rem 0 .35rem;font:600 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .tplgroup:first-child{margin-top:0}

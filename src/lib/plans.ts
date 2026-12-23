@@ -22,7 +22,7 @@ export const PLANS: { id: PlanId; name: string; price: string; was: string; poin
     points: [
       'Situs di nama.julexbz.com, terbit otomatis setelah bayar',
       'Kartu 3D depan dan belakang, bisa dibagikan lewat tautan',
-      '23 template (playful dan khusus profesi) dan 6 warna, ekspor CV ke PDF',
+      '29 template (playful, gamer & kreator, dan khusus profesi) dan 6 warna, ekspor CV ke PDF',
       'Dashboard untuk edit kapan saja',
       'Bayar lewat GoPay, QRIS, atau transfer bank (BNI, BRI, Mandiri, Permata, CIMB, BSI)',
     ],

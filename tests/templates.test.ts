@@ -146,8 +146,8 @@ import { STARTERS, applyStarter, hasStarter } from '../src/lib/professions.ts';
 import { labelsFor, DEFAULT_LABELS } from '../src/lib/templates.ts';
 
 test('profesi: semua template profesi punya contoh isi yang lolos validasi', () => {
-  const prof = TEMPLATES.filter((t) => t.group === 'profesi');
-  assert.ok(prof.length >= 8);
+  const prof = TEMPLATES.filter((t) => t.group === 'profesi' || t.group === 'kreator');
+  assert.ok(prof.length >= 14);
   for (const t of prof) {
     assert.ok(hasStarter(t.id), t.id);
     const base = { ...defaultContent('Shofy Dwi Hidayanti'), template: t.id, photoId: null, contact: { email: 'b@x.id', phone: '', links: [] } };
@@ -170,11 +170,13 @@ test('profesi: judul bagian disesuaikan, template umum memakai bawaan', () => {
   assert.equal(labelsFor('kesehatan').about, 'Profil');
   assert.equal(labelsFor('musisi').experience, 'Penampilan');
   assert.equal(labelsFor('developer').contact, 'Kontak');
+  assert.equal(labelsFor('toko').projects, 'Produk Unggulan');
+  assert.equal(labelsFor('gamer').experience, 'Tim & Turnamen');
 });
 
 test('template: setiap template punya kelompok dan tidak ada id ganda', () => {
   assert.equal(new Set(TEMPLATES.map((t) => t.id)).size, TEMPLATES.length);
-  for (const t of TEMPLATES) assert.ok(['umum', 'playful', 'profesi'].includes(t.group), t.id);
+  for (const t of TEMPLATES) assert.ok(['umum', 'playful', 'profesi', 'kreator'].includes(t.group), t.id);
   assert.equal(TEMPLATES.filter((t) => t.group === 'playful').length, 6);
 });
 
@@ -208,4 +210,17 @@ test('telepon: tautan tel dan WhatsApp', () => {
   assert.equal(waLink('812 3456 7890'), 'https://wa.me/6281234567890');
   assert.equal(waLink('(021) 555 1234'), 'https://wa.me/62215551234');
   assert.equal(waLink('12'), null);
+});
+
+test('template gamer dan kreator: terdaftar, punya palet OG sendiri, dan CSS-nya ada', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../src/app/templates.css', import.meta.url), 'utf8');
+  const { ogPalette } = await import('../src/lib/templates.ts');
+  for (const id of ['gamer', 'streamer', 'kreator', 'atlet', 'toko', 'mahasiswa'] as const) {
+    assert.ok(TEMPLATE_IDS.includes(id), id);
+    assert.equal(TEMPLATES.find((t) => t.id === id)?.group, 'kreator');
+    assert.ok(css.includes(`[data-template="${id}"]{`), `CSS ${id}`);
+    const pal = ogPalette({ template: id, theme: 'cobalt' });
+    assert.notEqual(pal.bg, '#F3F5F9', `${id} harus punya palet sendiri`);
+  }
 });

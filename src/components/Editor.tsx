@@ -324,9 +324,9 @@ export default function Editor({ initial, slug: initialSlug, plan, publicUrl, ro
                 </TemplatePeek>
                 <div className="fld">
                   <span className="note">Pilih tampilan situs, kartu, dan CV. Perubahan langsung terlihat di pratinjau.</span>
-                  {(['umum', 'playful', 'profesi'] as TemplateGroup[]).map((g) => (
+                  {(['umum', 'playful', 'kreator', 'profesi'] as TemplateGroup[]).map((g) => (
                     <div key={g}>
-                      <p className="tplgroup">{g === 'umum' ? 'Umum' : g === 'playful' ? 'Playful' : 'Khusus profesi'}</p>
+                      <p className="tplgroup">{g === 'umum' ? 'Umum' : g === 'playful' ? 'Playful' : g === 'kreator' ? 'Gamer & kreator' : 'Khusus profesi'}</p>
                       <div className="tplgrid" role="group" aria-label={`Template ${g}`}>
                         {TEMPLATES.filter((t) => t.group === g).map((t) => (
                           <button key={t.id} type="button" className="tplbtn" aria-pressed={c.template === t.id} onClick={() => edit((d) => { d.template = t.id; })}>

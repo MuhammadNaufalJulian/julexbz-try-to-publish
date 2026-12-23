@@ -10,7 +10,8 @@ export type ThemeId = (typeof THEME_IDS)[number];
 // Template = tampilan lengkap situs (warna dasar, huruf, gaya komponen). Tema = warna aksen untuk template yang mengizinkannya.
 export const TEMPLATE_IDS = ['klasik', 'cerah', 'pop', 'neon', 'gradasi', 'permen', 'stiker', 'arcade', 'boba', 'komik', 'awan',
   'senja', 'mint', 'koran', 'blueprint',
-  'developer', 'desainer', 'fotografer', 'kesehatan', 'pengajar', 'hukum', 'kuliner', 'musisi'] as const;
+  'developer', 'desainer', 'fotografer', 'kesehatan', 'pengajar', 'hukum', 'kuliner', 'musisi',
+  'gamer', 'streamer', 'kreator', 'atlet', 'toko', 'mahasiswa'] as const;
 export type TemplateId = (typeof TEMPLATE_IDS)[number];
 
 export const CV_STYLES = ['ringkas', 'modern', 'ats'] as const;

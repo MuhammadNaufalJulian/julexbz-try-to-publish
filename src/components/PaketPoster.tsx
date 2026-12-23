@@ -9,7 +9,7 @@ import PaketSlides from './PaketSlides';
 const FEATURES: { t: string; d: string }[] = [
   { t: 'Situs pribadi di alamat namamu', d: `namamu.${ROOT_DOMAIN}, terbit otomatis setelah pembayaran berhasil.` },
   { t: 'Kartu nama 3D', d: 'Depan dan belakang, bisa ditarik dan dibalik. Bagikan lewat satu tautan.' },
-  { t: `${TEMPLATES.length} template`, d: 'Dari klasik sampai playful, termasuk yang dibuat khusus untuk profesi tertentu.' },
+  { t: `${TEMPLATES.length} template`, d: 'Dari klasik sampai playful, termasuk gamer, streamer, kreator konten, dan profesi tertentu.' },
   { t: `${THEMES.length} warna utama`, d: 'Pilih yang cocok dengan citramu. Mode gelap mengikuti perangkat pengunjung.' },
   { t: 'CV siap unduh', d: 'Ekspor profilmu ke PDF kapan saja, selalu dari data terbaru.' },
   { t: 'Dashboard edit', d: 'Ganti foto, teks, proyek, dan pengalaman tanpa coding. Pratinjau langsung terlihat.' },

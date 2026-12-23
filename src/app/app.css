@@ -285,3 +285,17 @@
 @keyframes slfloat{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-8px)}}
 @media (min-width:640px){.sl{grid-template-columns:1fr 1fr;align-items:center;gap:1.4rem;padding:0 1.6rem}.sl-vis{height:16rem}.sl-txt h2{font-size:1.5rem}}
 @media (prefers-reduced-motion:reduce){.sl-track{transition:none}.sl-browser,.sl-flip,.sl-swatches span,.sl-chart i{animation:none}.sl-dots button.on i{animation:none;transform:scaleX(1)}}
+
+/* Performa: pilih tanggal mulai */
+.perf-since{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.9rem}
+.perf-since input{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.perf-since button{font:inherit;font-weight:700;padding:7px 16px;border-radius:999px;border:0;background:var(--or);color:#fff;cursor:pointer}
+.perf-since a{color:var(--muted);text-decoration:underline}
+
+/* Poster kartu untuk story (diambil jadi gambar 1080x1920) */
+.site.story{width:360px;height:640px;min-height:0;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center}
+.story .story-top{margin:30px 0 0;font:500 .62rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:center}
+.story .story-stage{--cw:14.5rem;--ch:calc(var(--cw)*1.62);--strap:4.5rem;margin-top:14px;height:calc(var(--strap) + var(--ch) + 1.8rem);width:100%}
+.story .cardwrap{perspective:none;cursor:default}
+.story .story-url{margin:14px 0 0;padding:.45rem 1rem;border-radius:999px;background:var(--accent);color:var(--accent-fg);font:700 .9rem var(--body);max-width:90%;overflow-wrap:anywhere;text-align:center}
+.story .story-credit{margin:10px 0 0;font:500 .62rem var(--mono);color:var(--muted);letter-spacing:.1em}

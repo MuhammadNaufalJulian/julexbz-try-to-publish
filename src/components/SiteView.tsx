@@ -6,6 +6,7 @@ import LanyardCard from './LanyardCard';
 import NavBar from './NavBar';
 import CopyButton from './CopyButton';
 import ShareButton from './ShareButton';
+import StoryShareButton from './StoryShareButton';
 import ContactForm from './ContactForm';
 
 type Props = { content: Content; plan: string; rootUrl: string; embedded?: boolean; contactForm?: boolean };
@@ -57,6 +58,7 @@ export default function SiteView({ content: c, plan, rootUrl, embedded, contactF
               <div className="cta" inert={embedded}>
                 <a className="btn primary lg" href="/kontak.vcf" data-track="simpan-kontak">Simpan kontak</a>
                 <ShareButton name={c.name} />
+                <StoryShareButton c={c} />
                 {c.projects.length ? <a className="btn lg" href="#proyek">{L.viewProjects}</a> : null}
                 {c.cv.enabled ? <a className="btn lg" href="/cv" data-track="lihat-cv">Lihat CV</a> : null}
               </div>

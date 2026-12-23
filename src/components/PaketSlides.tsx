@@ -50,7 +50,7 @@ export default function PaketSlides({ domain, templates, swatches, price, was }:
     {
       key: 'tampil',
       title: `${templates} template dan ${swatches.length} warna`,
-      text: 'Dari klasik sampai playful, termasuk yang khusus untuk profesi tertentu. Mode gelap mengikuti perangkat pengunjung.',
+      text: 'Dari klasik sampai playful, ada juga untuk gamer, streamer, kreator konten, dan profesi tertentu. Mode gelap mengikuti perangkat pengunjung.',
       chips: [`${templates} template`, `${swatches.length} warna`, 'Mode gelap'],
       vis: (
         <div className="sl-swatches" aria-hidden="true">

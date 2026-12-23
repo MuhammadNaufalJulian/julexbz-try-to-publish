@@ -7,7 +7,7 @@ import { THEMES } from './themes.ts';
 export type SectionLabels = { about: string; projects: string; experience: string; education: string; contact: string; viewProjects: string };
 export const DEFAULT_LABELS: SectionLabels = { about: 'Tentang', projects: 'Proyek', experience: 'Pengalaman', education: 'Pendidikan', contact: 'Kontak', viewProjects: 'Lihat proyek' };
 
-export type TemplateGroup = 'umum' | 'playful' | 'profesi';
+export type TemplateGroup = 'umum' | 'playful' | 'profesi' | 'kreator';
 
 export type TemplateMeta = {
   id: TemplateId;
@@ -45,6 +45,12 @@ export const TEMPLATES: TemplateMeta[] = [
   { id: 'hukum', group: 'profesi', label: 'Hukum', desc: 'Profesi: pengacara dan konsultan. Biru tua, emas, formal.', accentable: false, preview: ['#0F1B2D', '#EEF1F6', '#C9A227'], labels: { projects: 'Bidang Praktik', education: 'Pendidikan & Lisensi', viewProjects: 'Lihat bidang praktik' } },
   { id: 'kuliner', group: 'profesi', label: 'Kuliner', desc: 'Profesi: chef, barista, pemilik usaha makanan. Gaya menu.', accentable: false, preview: ['#FFF6E8', '#2D1B10', '#D6381F'], labels: { projects: 'Menu Andalan', experience: 'Dapur Tempat Bekerja', education: 'Pendidikan & Sertifikat', viewProjects: 'Lihat menu' } },
   { id: 'musisi', group: 'profesi', label: 'Musisi', desc: 'Profesi: musisi, DJ, penyanyi. Panggung gelap, magenta.', accentable: false, preview: ['#120A24', '#F6EEFF', '#FF2E93'], labels: { projects: 'Karya & Rilisan', experience: 'Penampilan', viewProjects: 'Dengar karya' } },
+  { id: 'gamer', group: 'kreator', label: 'Gamer', desc: 'Gamer & esports: gelap, tepi bersudut, merah dan cyan menyala.', accentable: false, preview: ['#0A0A10', '#E8F1FF', '#FF2A55'], labels: { about: 'Profil Pemain', projects: 'Pencapaian', experience: 'Tim & Turnamen', viewProjects: 'Lihat pencapaian' } },
+  { id: 'streamer', group: 'kreator', label: 'Streamer', desc: 'Streamer & kreator live: ungu ruang siaran, penanda LIVE.', accentable: false, preview: ['#0F0B1E', '#F3EEFF', '#8B5CF6'], labels: { projects: 'Konten Unggulan', experience: 'Kolaborasi & Sponsor', viewProjects: 'Tonton konten' } },
+  { id: 'kreator', group: 'kreator', label: 'Kreator', desc: 'Kreator konten: gelap, efek glitch cyan dan merah muda.', accentable: false, preview: ['#0B0B0E', '#FAFAFA', '#FE2C55'], labels: { projects: 'Konten Terbaik', experience: 'Kolaborasi Brand', viewProjects: 'Lihat konten' } },
+  { id: 'atlet', group: 'kreator', label: 'Atlet', desc: 'Atlet & pelatih kebugaran: hitam, oranye menyala, huruf tebal.', accentable: false, preview: ['#101010', '#F5F5F5', '#FF5A1F'], labels: { about: 'Profil', projects: 'Program & Prestasi', experience: 'Pengalaman Melatih', viewProjects: 'Lihat program' } },
+  { id: 'toko', group: 'kreator', label: 'Toko Online', desc: 'Penjual online: terang, oranye hangat, kartu produk.', accentable: false, preview: ['#FFF8F1', '#2A1A0E', '#F26B0F'], labels: { about: 'Tentang Toko', projects: 'Produk Unggulan', experience: 'Perjalanan Toko', education: 'Sertifikat & Izin', viewProjects: 'Lihat produk' } },
+  { id: 'mahasiswa', group: 'kreator', label: 'Mahasiswa', desc: 'Mahasiswa & pencari kerja: kertas bergaris, tulisan tangan.', accentable: false, preview: ['#FDFBF2', '#1E2A44', '#2563EB'], labels: { projects: 'Proyek & Tugas Akhir', experience: 'Magang & Organisasi', viewProjects: 'Lihat proyek' } },
 ];
 
 export function templateMeta(id: TemplateId): TemplateMeta {
@@ -105,6 +111,18 @@ export function ogPalette(c: Pick<Content, 'template' | 'theme'>): OgPalette {
       return { bg: '#FFF6E8', fg: '#2D1B10', muted: '#7A5A44', accent: '#D6381F', accentFg: '#FFFFFF' };
     case 'musisi':
       return { bg: '#120A24', fg: '#F6EEFF', muted: '#BBA8DD', accent: '#FF2E93', accentFg: '#FFFFFF' };
+    case 'gamer':
+      return { bg: '#0A0A10', fg: '#E8F1FF', muted: '#93A0BD', accent: '#FF2A55', accentFg: '#FFFFFF' };
+    case 'streamer':
+      return { bg: '#0F0B1E', fg: '#F3EEFF', muted: '#B3A6D9', accent: '#8B5CF6', accentFg: '#FFFFFF' };
+    case 'kreator':
+      return { bg: '#0B0B0E', fg: '#FAFAFA', muted: '#A2A2AD', accent: '#FE2C55', accentFg: '#FFFFFF' };
+    case 'atlet':
+      return { bg: '#101010', fg: '#F5F5F5', muted: '#A3A3A3', accent: '#FF5A1F', accentFg: '#101010' };
+    case 'toko':
+      return { bg: '#FFF8F1', fg: '#2A1A0E', muted: '#7A604C', accent: '#F26B0F', accentFg: '#FFFFFF' };
+    case 'mahasiswa':
+      return { bg: '#FDFBF2', fg: '#1E2A44', muted: '#5C6884', accent: '#2563EB', accentFg: '#FFFFFF' };
     default:
       return { bg: '#F3F5F9', fg: '#10141B', muted: '#586175', accent: swatch, accentFg: '#FFFFFF' };
   }

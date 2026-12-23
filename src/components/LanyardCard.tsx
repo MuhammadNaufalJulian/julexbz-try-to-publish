@@ -12,7 +12,7 @@ const C = 1.3; // redaman
 const RAD = 57.2958;
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
-function Barcode({ seed }: { seed: string }) {
+export function Barcode({ seed }: { seed: string }) {
   const bars: { x: number; w: number }[] = [];
   let x = 0;
   const s = (seed || 'ID').slice(0, 16);
@@ -33,7 +33,7 @@ function Barcode({ seed }: { seed: string }) {
   );
 }
 
-function initials(n: string) {
+export function initials(n: string) {
   return n.trim().split(/\s+/).slice(0, 2).map((w) => w.charAt(0).toUpperCase()).join('') || '?';
 }
 

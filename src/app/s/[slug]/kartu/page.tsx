@@ -5,6 +5,7 @@ import { shareMetadata } from '@/lib/meta';
 import { siteAttrs } from '@/lib/templates';
 import LanyardCard from '@/components/LanyardCard';
 import ShareButton from '@/components/ShareButton';
+import StoryShareButton from '@/components/StoryShareButton';
 
 export const dynamic = 'force-dynamic';
 
@@ -35,6 +36,7 @@ export default async function Page({ params }: Ctx) {
           <div className="cta">
             <a className="btn primary lg" href="/kontak.vcf">Simpan kontak</a>
             <ShareButton name={c.name} />
+            <StoryShareButton c={c} />
             <a className="btn lg" href="/">Lihat situs lengkap</a>
             {c.cv.enabled ? <a className="btn lg" href="/cv">Lihat CV</a> : null}
           </div>

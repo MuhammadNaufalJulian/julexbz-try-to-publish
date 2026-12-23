@@ -25,7 +25,7 @@ export const LANDINGS: Landing[] = [
   {
     slug: 'personal-website',
     title: 'Buat Personal Website Sendiri Tanpa Coding | julexbz',
-    description: `Punya personal website di nama.julexbz.com tanpa coding. Ada kartu 3D, CV PDF, dan 23 template. ${price}. Mulai dari daftar akun.`,
+    description: `Punya personal website di nama.julexbz.com tanpa coding. Ada kartu 3D, CV PDF, dan 29 template. ${price}. Mulai dari daftar akun.`,
     h1: 'Personal website untuk kamu, tanpa perlu coding',
     intro: 'Personal website adalah halaman yang berisi dirimu: siapa kamu, apa keahlianmu, proyek yang pernah kamu buat, dan cara menghubungimu. Satu alamat yang bisa kamu taruh di bio, kartu nama, atau lamaran kerja.',
     sections: [
@@ -33,7 +33,7 @@ export const LANDINGS: Landing[] = [
       { h: 'Yang kamu dapat di julexbz.com', li: [
         'Situs di alamat namamu, misalnya namamu.julexbz.com, terbit otomatis setelah pembayaran berhasil',
         'Kartu nama 3D depan dan belakang yang bisa dibagikan lewat satu tautan',
-        '23 template dan 6 warna, dari klasik sampai khusus profesi',
+        '29 template dan 6 warna, dari klasik sampai gamer dan khusus profesi',
         'Ekspor CV ke PDF dari data terbaru',
         'Dashboard untuk edit kapan saja, tanpa coding',
         'Tombol simpan kontak untuk pengunjung',
